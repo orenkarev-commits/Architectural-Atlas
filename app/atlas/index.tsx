@@ -199,6 +199,13 @@ export default function Atlas() {
           <Text style={styles.chartTitle}>Architects' Journeys</Text>
           <Text style={styles.chartSubtitle}>Birth, education &amp; migration to Palestine</Text>
         </Pressable>
+        <Pressable
+          style={({ pressed }) => [styles.chartCard, pressed && styles.tilePressed]}
+          onPress={() => router.push('/context/gallery' as never)}
+        >
+          <Text style={styles.chartTitle}>The changing city</Text>
+          <Text style={styles.chartSubtitle}>Niemeyer’s plaza · Nordiya cleared for Dizengoff Centre</Text>
+        </Pressable>
         <View style={styles.chartCard}>
           <Text style={styles.chartTitle}>Building waves</Text>
           <BuildingWaves />
