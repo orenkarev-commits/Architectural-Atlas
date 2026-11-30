@@ -187,6 +187,13 @@ export default function Atlas() {
         <Text style={styles.contextHeading}>City context</Text>
         <Pressable
           style={({ pressed }) => [styles.chartCard, pressed && styles.tilePressed]}
+          onPress={() => router.push('/context/growth' as never)}
+        >
+          <Text style={styles.chartTitle}>The growth of Tel Aviv</Text>
+          <Text style={styles.chartSubtitle}>1887 → 2019 · the city filling north and east</Text>
+        </Pressable>
+        <Pressable
+          style={({ pressed }) => [styles.chartCard, pressed && styles.tilePressed]}
           onPress={() => router.push('/context/journeys' as never)}
         >
           <Text style={styles.chartTitle}>Architects' Journeys</Text>

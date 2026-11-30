@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
+  Keyboard,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -60,6 +61,13 @@ export default function Ask() {
   };
 
   useEffect(() => {
+    const sub = Keyboard.addListener('keyboardDidShow', () =>
+      requestAnimationFrame(() => scrollRef.current?.scrollToEnd({ animated: true }))
+    );
+    return () => sub.remove();
+  }, []);
+
+  useEffect(() => {
     if (!started.current && q) {
       started.current = true;
       void send(String(q));
@@ -72,8 +80,8 @@ export default function Ask() {
       <BackButton />
       <KeyboardAvoidingView
         style={styles.flex}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        keyboardVerticalOffset={insets.top}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={0}
       >
         <ScrollView
           ref={scrollRef}

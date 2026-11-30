@@ -1,0 +1,101 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Growth of Tel Aviv</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<style>
+  :root{--bg:#0c1020;--ink:#f3efe6;--mut:#8c93a8;--line:#e9ecf5;--accent:#e8814f;--ui:"Space Grotesk","Inter",system-ui,sans-serif;color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:18px 16px 30px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 6px}
+  h1{font-weight:700;font-size:clamp(24px,6vw,34px);line-height:1.04;margin:0 0 8px}
+  .lede{color:var(--mut);max-width:60ch;margin:0 0 14px;font-size:13.5px;line-height:1.55}
+  .stage{position:relative;border-radius:16px;overflow:hidden;background:#090d1a;box-shadow:0 18px 44px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.06)}
+  svg{display:block;width:100%;height:auto}
+  .yr{font-size:46px;font-weight:700;fill:var(--ink)}
+  .ev{font-size:14px;fill:var(--mut)}
+  .pop{font-size:22px;font-weight:600;fill:var(--ink);text-anchor:end}
+  .poplbl{font-size:10px;letter-spacing:.14em;text-transform:uppercase;fill:var(--mut);text-anchor:end}
+  .coast{fill:none;stroke:var(--line);stroke-width:1.6;opacity:.9;stroke-linejoin:round;stroke-linecap:round}
+  .river{fill:none;stroke:var(--line);stroke-width:1.4;opacity:.85;stroke-linecap:round}
+  .wave{stroke:var(--line);stroke-width:1.1;opacity:.5;fill:none}
+  .controls{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+  button{font:600 14px/1 var(--ui);color:#0c1020;background:var(--accent);border:0;border-radius:999px;padding:11px 20px;cursor:pointer}
+  input[type=range]{flex:1;min-width:160px;accent-color:var(--accent);height:26px}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:16px}
+  .legend div{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mut)}
+  .legend i{width:11px;height:11px;border-radius:2px;display:inline-block}
+  .note{color:var(--mut);font-size:12px;margin-top:16px;line-height:1.55;max-width:62ch}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="wrap">
+  <p class="eyebrow">Architectural Atlas · city context</p>
+  <h1>The growth of Tel&nbsp;Aviv</h1>
+  <p class="lede">From Neve Tzedek on the Jaffa dunes to a city of nearly half a million — every dot a building, coloured by the era it went up. Drag the year, or press play, to watch the city fill north and east between the sea and the Yarkon.</p>
+  <div class="stage"><svg id="map" viewBox="0 0 560 920" role="img" aria-label="Animated map of Tel Aviv's growth from 1887 to 2019"></svg></div>
+  <div class="controls">
+    <button id="play" aria-label="Play the growth">► Play</button>
+    <input id="scrub" type="range" min="0" max="9" value="0" step="1" aria-label="Year">
+  </div>
+  <div class="legend" id="legend"></div>
+  <p class="note">A stylised reproduction of the exhibition's growth maps — the dot positions are schematic (grouped by district and era), not a survey; the arc of the growth, the years, the events and the resident counts follow the record. Residents are the municipal figure for Jaffa/Tel&nbsp;Aviv-Yafo; mid-century figures are indicative.</p>
+</div>
+<script>
+(function(){
+  var W=560,H=920;var svg=d3.select("#map");
+  var ERAS=[
+    {y:1887,ev:"Neve Tzedek founded · First Aliyah",pop:11893,c:"#b98cff",b:[[150,792,34,90],[178,742,24,45]]},
+    {y:1909,ev:"Ahuzat Bayit — Tel Aviv begins",pop:16000,c:"#8f6bff",b:[[196,690,22,55]]},
+    {y:1921,ev:"Tel Aviv a township · Herzliya Gymnasium quarter",pop:18600,c:"#f0566a",b:[[208,628,26,80],[232,672,16,30]]},
+    {y:1936,ev:"The White City · Geddes plan · Fifth Aliyah",pop:130000,c:"#ff7a3c",b:[[205,520,40,220],[240,470,26,90],[255,580,22,70]]},
+    {y:1950,ev:"Jaffa joins Tel Aviv · the State declared",pop:230000,c:"#ffb43c",b:[[215,360,40,170],[320,560,34,140],[300,720,30,110]]},
+    {y:1960,ev:"Building north to the Yarkon and east",pop:390000,c:"#f2e24a",b:[[218,250,38,150],[360,470,34,140],[320,650,26,90]]},
+    {y:1974,ev:"Across the Yarkon — Ramat Aviv · suburban growth",pop:360000,c:"#7fe06a",b:[[255,150,36,130],[410,360,34,120],[390,560,30,110]]},
+    {y:1990,ev:"Post-Soviet aliyah · city-centre renewal begins",pop:340000,c:"#3fd6b0",b:[[300,110,26,70],[300,470,22,70],[430,470,24,80]]},
+    {y:2003,ev:"Conservation plan · towers rise over the grid",pop:360000,c:"#39b6e8",b:[[210,470,18,60],[360,560,18,60],[300,300,16,45]]},
+    {y:2019,ev:"City of ~444,000 · Mayor Ron Huldai",pop:443939,c:"#6aa8ff",b:[[250,560,16,55],[330,420,16,45],[210,640,14,40]]}
+  ];
+  function lcg(seed){return function(){seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296;};}
+  var rnd=lcg(20260921);var pts=[];
+  ERAS.forEach(function(e,ei){e.b.forEach(function(bl){var cx=bl[0],cy=bl[1],r=bl[2],n=bl[3];
+    for(var i=0;i<n;i++){var a=rnd()*Math.PI*2,rr=r*Math.sqrt(rnd());var x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*1.15;
+      if(x<70)x=70+rnd()*8;if(x>500)x=500-rnd()*8;if(y<70)y=70+rnd()*8;if(y>860)y=860-rnd()*8;
+      pts.push({x:x,y:y,era:ei,c:e.c,s:0.9+rnd()*1.6});}});});
+  var coast="M150 872 C120 820 110 760 150 710 C120 650 130 560 110 470 C150 400 120 320 150 250 C130 200 170 150 160 96";
+  var yarkon="M235 96 C248 150 300 150 330 185 C300 210 270 240 300 270";
+  var boundary="M160 96 C230 150 470 120 470 230 C455 320 500 360 470 470 C500 560 450 640 470 720 C440 800 360 820 300 835 C250 846 200 860 150 872";
+  svg.append("path").attr("class","coast").attr("d",coast);
+  svg.append("path").attr("class","coast").attr("d",boundary).style("opacity",0.55);
+  svg.append("path").attr("class","river").attr("d",yarkon);
+  var waveG=svg.append("g");
+  for(var r=0;r<5;r++)for(var c2=0;c2<4;c2++){var wx=40+c2*26,wy=330+r*44;waveG.append("path").attr("class","wave").attr("d","M"+wx+" "+wy+" q5 -5 10 0 t10 0");}
+  var dotsG=svg.append("g");
+  var dots=dotsG.selectAll("rect").data(pts).join("rect").attr("x",d=>d.x).attr("y",d=>d.y).attr("width",d=>d.s).attr("height",d=>d.s).attr("fill",d=>d.c).attr("opacity",0);
+  var yrT=svg.append("text").attr("class","yr").attr("x",40).attr("y",H-120);
+  var evT=svg.append("text").attr("class","ev").attr("x",42).attr("y",H-92);
+  var popT=svg.append("text").attr("class","pop").attr("x",W-40).attr("y",H-150);
+  svg.append("text").attr("class","poplbl").attr("x",W-40).attr("y",H-132).text("No. residents");
+  var popScale=d3.scaleLinear().domain([0,443939]).range([0,150]);var barX=W-30,barTop=H-300,barBot=H-150;
+  svg.append("line").attr("x1",barX).attr("x2",barX).attr("y1",barTop).attr("y2",barBot).attr("stroke","#2a3350").attr("stroke-width",3);
+  var bar=svg.append("line").attr("x1",barX).attr("x2",barX).attr("y1",barBot).attr("y2",barBot).attr("stroke","var(--accent)").attr("stroke-width",3);
+  function fmt(n){return n.toLocaleString("en-US");}
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function show(idx){var e=ERAS[idx];
+    dots.transition().duration(reduce?0:420).attr("opacity",d=>d.era<=idx?(d.era===idx?1:0.82):0);
+    yrT.text(e.y);evT.text(e.ev);popT.text(fmt(e.pop));
+    bar.transition().duration(reduce?0:420).attr("y1",barBot-popScale(e.pop));
+    d3.select("#scrub").property("value",idx);}
+  var leg=d3.select("#legend");ERAS.forEach(function(e){leg.append("div").html('<i style="background:'+e.c+'"></i>'+e.y);});
+  var cur=0,timer=null;
+  d3.select("#scrub").on("input",function(){stop();cur=+this.value;show(cur);});
+  function step(){cur=(cur+1)%ERAS.length;show(cur);if(cur===ERAS.length-1){stop();}}
+  function play(){stop();d3.select("#play").text("❚❚ Pause");if(cur===ERAS.length-1)cur=0;show(cur);timer=setInterval(step,1100);}
+  function stop(){if(timer){clearInterval(timer);timer=null;}d3.select("#play").text("► Play");}
+  d3.select("#play").on("click",function(){timer?stop():play();});
+  show(0);
+})();
+</script>
+</body></html>

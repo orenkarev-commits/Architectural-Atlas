@@ -1,24 +1,52 @@
-import React from 'react';
-import { Image, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import React, { useRef } from 'react';
+import { Image, Platform, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BackButton } from '../../components/BackButton';
-import { colors, spacing } from '../../theme/tokens';
-import { ui } from '../../theme/typography';
+import { colors } from '../../theme/tokens';
 
-const MAP = require('../../assets/images/journeys-map.jpg');
-const AR = 2800 / 1985; // width / height (landscape poster)
+// Interactive map when the native WebView is in the build (build #9+); otherwise the
+// high-resolution, pinch-zoomable rendered image (works on earlier installs via OTA).
+let WebView: any = null;
+try {
+  WebView = require('react-native-webview').WebView;
+} catch {
+  WebView = null;
+}
 
-/**
- * The Architects' Circle — where each architect was born, studied in Europe, and
- * settled in Palestine. Shown as a high-resolution, pinch-zoomable image for now;
- * the live interactive map returns with the next native build.
- */
+const MAP_HTML =
+  Platform.OS === 'ios'
+    ? require('../../assets/web/architects-journeys.html')
+    : { uri: 'file:///android_asset/web/architects-journeys.html' };
+const MAP_IMG = require('../../assets/images/journeys-map.jpg');
+const AR = 2800 / 1985;
+
 export default function JourneysMap() {
+  const webRef = useRef<any>(null);
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const imgW = width;
-  const imgH = width / AR;
 
+  if (WebView) {
+    return (
+      <View style={styles.container}>
+        <BackButton />
+        <WebView
+          ref={webRef}
+          source={MAP_HTML}
+          style={styles.webview}
+          originWhitelist={['*']}
+          javaScriptEnabled
+          domStorageEnabled
+          allowFileAccess
+          allowFileAccessFromFileURLs
+          allowUniversalAccessFromFileURLs
+          bounces={false}
+          overScrollMode="never"
+        />
+      </View>
+    );
+  }
+
+  // Fallback: the zoomable poster image.
   return (
     <View style={styles.container}>
       <BackButton />
@@ -31,20 +59,14 @@ export default function JourneysMap() {
         showsHorizontalScrollIndicator={false}
         showsVerticalScrollIndicator={false}
       >
-        <Text style={styles.hint}>Pinch to zoom · drag to pan</Text>
-        <Image source={MAP} style={{ width: imgW, height: imgH }} resizeMode="contain" />
+        <Image source={MAP_IMG} style={{ width, height: width / AR }} resizeMode="contain" />
       </ScrollView>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#0c1020' },
+  container: { flex: 1, backgroundColor: '#0b0f1e' },
   flex: { flex: 1 },
-  hint: {
-    ...ui.metadataSmall,
-    color: 'rgba(243,239,230,0.6)',
-    textAlign: 'center',
-    paddingBottom: spacing.sm,
-  },
+  webview: { flex: 1, backgroundColor: '#0b0f1e' },
 });
