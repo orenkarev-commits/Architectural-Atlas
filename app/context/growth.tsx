@@ -1,9 +1,10 @@
 import React from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BackButton } from '../../components/BackButton';
-import { colors, spacing } from '../../theme/tokens';
-import { editorial, ui } from '../../theme/typography';
 
+// Interactive scrubbable map when the native WebView is in the build; otherwise the
+// rendered image (works on earlier installs via OTA).
 let WebView: any = null;
 try {
   WebView = require('react-native-webview').WebView;
@@ -15,12 +16,17 @@ const HTML =
   Platform.OS === 'ios'
     ? require('../../assets/web/tlv-growth.html')
     : { uri: 'file:///android_asset/web/tlv-growth.html' };
+const IMG = require('../../assets/images/context/tlv-growth.jpg');
+const AR = 988 / 1400;
 
 export default function GrowthMap() {
-  return (
-    <View style={styles.container}>
-      <BackButton />
-      {WebView ? (
+  const { width } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+
+  if (WebView) {
+    return (
+      <View style={styles.container}>
+        <BackButton />
         <WebView
           source={HTML}
           style={styles.webview}
@@ -33,23 +39,29 @@ export default function GrowthMap() {
           bounces={false}
           overScrollMode="never"
         />
-      ) : (
-        <View style={styles.fallback}>
-          <Text style={styles.fallbackTitle}>The growth of Tel Aviv</Text>
-          <Text style={styles.fallbackBody}>
-            The animated 1887→2019 growth map arrives with the next app update. Install the newest build from
-            TestFlight to scrub through the city filling north and east.
-          </Text>
-        </View>
-      )}
+      </View>
+    );
+  }
+
+  return (
+    <View style={styles.container}>
+      <BackButton />
+      <ScrollView
+        style={styles.flex}
+        contentContainerStyle={{ paddingTop: insets.top + 44, paddingBottom: insets.bottom + 40 }}
+        maximumZoomScale={3}
+        minimumZoomScale={1}
+        bouncesZoom
+        showsVerticalScrollIndicator={false}
+      >
+        <Image source={IMG} style={{ width, height: width / AR }} resizeMode="contain" />
+      </ScrollView>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#0c1020' },
-  webview: { flex: 1, backgroundColor: '#0c1020' },
-  fallback: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.xxl, gap: spacing.md },
-  fallbackTitle: { ...editorial.cardTitleLg, color: '#f3efe6', textAlign: 'center' },
-  fallbackBody: { ...ui.body, color: '#8c93a8', textAlign: 'center', maxWidth: 300, lineHeight: 22 },
+  container: { flex: 1, backgroundColor: '#0b1020' },
+  flex: { flex: 1 },
+  webview: { flex: 1, backgroundColor: '#0b1020' },
 });

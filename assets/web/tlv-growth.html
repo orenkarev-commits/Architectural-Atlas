@@ -2,97 +2,139 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Growth of Tel Aviv</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <style>
-  :root{--bg:#0c1020;--ink:#f3efe6;--mut:#8c93a8;--line:#e9ecf5;--accent:#e8814f;--ui:"Space Grotesk","Inter",system-ui,sans-serif;color-scheme:dark}
+  :root{--bg:#0b1020;--ink:#f3efe6;--mut:#8c93a8;--line:#dfe6f5;--accent:#e8814f;--ui:"Space Grotesk","Inter",system-ui,sans-serif;color-scheme:dark}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);-webkit-font-smoothing:antialiased}
   .wrap{max-width:720px;margin:0 auto;padding:18px 16px 30px}
   .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 6px}
-  h1{font-weight:700;font-size:clamp(24px,6vw,34px);line-height:1.04;margin:0 0 8px}
-  .lede{color:var(--mut);max-width:60ch;margin:0 0 14px;font-size:13.5px;line-height:1.55}
-  .stage{position:relative;border-radius:16px;overflow:hidden;background:#090d1a;box-shadow:0 18px 44px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.06)}
+  h1{font-weight:700;font-size:clamp(23px,6vw,32px);line-height:1.05;margin:0 0 8px}
+  .lede{color:var(--mut);max-width:60ch;margin:0 0 14px;font-size:13px;line-height:1.55}
+  .stage{position:relative;border-radius:16px;overflow:hidden;background:#070b16;box-shadow:0 18px 44px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.06)}
   svg{display:block;width:100%;height:auto}
-  .yr{font-size:46px;font-weight:700;fill:var(--ink)}
-  .ev{font-size:14px;fill:var(--mut)}
-  .pop{font-size:22px;font-weight:600;fill:var(--ink);text-anchor:end}
-  .poplbl{font-size:10px;letter-spacing:.14em;text-transform:uppercase;fill:var(--mut);text-anchor:end}
-  .coast{fill:none;stroke:var(--line);stroke-width:1.6;opacity:.9;stroke-linejoin:round;stroke-linecap:round}
-  .river{fill:none;stroke:var(--line);stroke-width:1.4;opacity:.85;stroke-linecap:round}
-  .wave{stroke:var(--line);stroke-width:1.1;opacity:.5;fill:none}
+  .coast{fill:none;stroke:var(--line);stroke-width:1.5;opacity:.85;stroke-linejoin:round;stroke-linecap:round}
+  .river{fill:none;stroke:#6fa8d8;stroke-width:2;opacity:.8;stroke-linecap:round}
+  .sea{fill:#0a1428;opacity:.55}
+  .hull{stroke-width:1;stroke-opacity:.9}
+  .nb{fill:#fff;opacity:.9}
+  .nblbl{font-size:8.5px;fill:var(--ink);opacity:.72;font-weight:500}
+  .yr{font-size:40px;font-weight:700;fill:var(--ink)}
+  .ev{font-size:12.5px;fill:var(--mut)}
+  .pop{font-size:19px;font-weight:600;fill:var(--ink);text-anchor:end}
+  .poplbl{font-size:9px;letter-spacing:.14em;text-transform:uppercase;fill:var(--mut);text-anchor:end}
   .controls{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
-  button{font:600 14px/1 var(--ui);color:#0c1020;background:var(--accent);border:0;border-radius:999px;padding:11px 20px;cursor:pointer}
+  button{font:600 14px/1 var(--ui);color:#0b1020;background:var(--accent);border:0;border-radius:999px;padding:11px 20px;cursor:pointer}
   input[type=range]{flex:1;min-width:160px;accent-color:var(--accent);height:26px}
-  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:16px}
-  .legend div{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mut)}
+  .legend{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:14px}
+  .legend div{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mut)}
   .legend i{width:11px;height:11px;border-radius:2px;display:inline-block}
-  .note{color:var(--mut);font-size:12px;margin-top:16px;line-height:1.55;max-width:62ch}
+  .note{color:var(--mut);font-size:11.5px;margin-top:14px;line-height:1.55;max-width:62ch}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div class="wrap">
   <p class="eyebrow">Architectural Atlas · city context</p>
   <h1>The growth of Tel&nbsp;Aviv</h1>
-  <p class="lede">From Neve Tzedek on the Jaffa dunes to a city of nearly half a million — every dot a building, coloured by the era it went up. Drag the year, or press play, to watch the city fill north and east between the sea and the Yarkon.</p>
-  <div class="stage"><svg id="map" viewBox="0 0 560 920" role="img" aria-label="Animated map of Tel Aviv's growth from 1887 to 2019"></svg></div>
-  <div class="controls">
-    <button id="play" aria-label="Play the growth">► Play</button>
-    <input id="scrub" type="range" min="0" max="9" value="0" step="1" aria-label="Year">
-  </div>
+  <p class="lede">Plotted on the real map — every neighbourhood where it actually stands, between the Mediterranean and the Yarkon. Each band is the built-up city by that year, from Neve Tzedek on the Jaffa dunes to the metropolis of today. Drag the year or press play.</p>
+  <div class="stage"><svg id="map" viewBox="0 0 560 760" role="img" aria-label="Map of Tel Aviv's growth 1887–2019"></svg></div>
+  <div class="controls"><button id="play">► Play</button><input id="scrub" type="range" min="0" max="9" value="0" step="1" aria-label="Year"></div>
   <div class="legend" id="legend"></div>
-  <p class="note">A stylised reproduction of the exhibition's growth maps — the dot positions are schematic (grouped by district and era), not a survey; the arc of the growth, the years, the events and the resident counts follow the record. Residents are the municipal figure for Jaffa/Tel&nbsp;Aviv-Yafo; mid-century figures are indicative.</p>
+  <p class="note">Neighbourhoods are placed by their real coordinates; each year's extent is the built-up front (the hull of everything founded by then), after the exhibition's growth maps and the municipal record. Populations are the Tel Aviv-Yafo figures (indicative for mid-century years). Coast and the Yarkon drawn to the real shoreline.</p>
 </div>
 <script>
 (function(){
-  var W=560,H=920;var svg=d3.select("#map");
+  var svg=d3.select("#map"), W=560, H=760;
+  // ── real neighbourhoods: [lng, lat, foundedYear, label?] ──
+  var NB=[
+    [34.7520,32.0540,1799,"Jaffa"],[34.7645,32.0585,1887,"Neve Tzedek"],[34.7660,32.0600,1890,""],
+    [34.7670,32.0690,1906,"Kerem HaTeimanim"],[34.7690,32.0635,1909,"Ahuzat Bayit"],[34.7710,32.0650,1912,""],
+    [34.7700,32.0560,1921,"Florentin"],[34.7820,32.0570,1921,"Neve Sha'anan"],[34.7710,32.0720,1922,""],
+    [34.7740,32.0780,1925,"Dizengoff Sq"],[34.7860,32.0660,1925,"Montefiore"],[34.7800,32.0800,1935,"Rabin Sq"],
+    [34.7730,32.0865,1936,"Ben-Gurion"],[34.7950,32.0550,1935,"HaTikva"],[34.7760,32.0905,1948,"Yarkon"],
+    [34.7920,32.0575,1948,"Yad Eliyahu"],[34.7960,32.1130,1955,"Ramat Aviv"],[34.8080,32.1090,1962,"Afeka"],
+    [34.8120,32.0900,1960,""],[34.7900,32.1250,1975,"Ramat Aviv G."],[34.8300,32.1100,1972,""],[34.8200,32.0750,1965,""]
+  ].map(function(d){return {lng:d[0],lat:d[1],y:d[2],n:d[3]};});
+
+  // ── eras: year, event, pop, colour (purple→blue, matching the exhibition ramp) ──
   var ERAS=[
-    {y:1887,ev:"Neve Tzedek founded · First Aliyah",pop:11893,c:"#b98cff",b:[[150,792,34,90],[178,742,24,45]]},
-    {y:1909,ev:"Ahuzat Bayit — Tel Aviv begins",pop:16000,c:"#8f6bff",b:[[196,690,22,55]]},
-    {y:1921,ev:"Tel Aviv a township · Herzliya Gymnasium quarter",pop:18600,c:"#f0566a",b:[[208,628,26,80],[232,672,16,30]]},
-    {y:1936,ev:"The White City · Geddes plan · Fifth Aliyah",pop:130000,c:"#ff7a3c",b:[[205,520,40,220],[240,470,26,90],[255,580,22,70]]},
-    {y:1950,ev:"Jaffa joins Tel Aviv · the State declared",pop:230000,c:"#ffb43c",b:[[215,360,40,170],[320,560,34,140],[300,720,30,110]]},
-    {y:1960,ev:"Building north to the Yarkon and east",pop:390000,c:"#f2e24a",b:[[218,250,38,150],[360,470,34,140],[320,650,26,90]]},
-    {y:1974,ev:"Across the Yarkon — Ramat Aviv · suburban growth",pop:360000,c:"#7fe06a",b:[[255,150,36,130],[410,360,34,120],[390,560,30,110]]},
-    {y:1990,ev:"Post-Soviet aliyah · city-centre renewal begins",pop:340000,c:"#3fd6b0",b:[[300,110,26,70],[300,470,22,70],[430,470,24,80]]},
-    {y:2003,ev:"Conservation plan · towers rise over the grid",pop:360000,c:"#39b6e8",b:[[210,470,18,60],[360,560,18,60],[300,300,16,45]]},
-    {y:2019,ev:"City of ~444,000 · Mayor Ron Huldai",pop:443939,c:"#6aa8ff",b:[[250,560,16,55],[330,420,16,45],[210,640,14,40]]}
+    {y:1887,ev:"Neve Tzedek — first quarter outside Jaffa",pop:2500,c:"#b98cff"},
+    {y:1909,ev:"Ahuzat Bayit founded — the seed of Tel Aviv",pop:550,c:"#8f6bff"},
+    {y:1921,ev:"After the Jaffa riots, Jews move north; TA a township",pop:15000,c:"#f0566a"},
+    {y:1925,ev:"Geddes plan adopted — the grid north to the Yarkon",pop:34000,c:"#ff7a3c"},
+    {y:1936,ev:"The White City rises · Fifth Aliyah",pop:130000,c:"#ffb43c"},
+    {y:1948,ev:"State declared; Jaffa joins Tel Aviv (1950)",pop:230000,c:"#f2e24a"},
+    {y:1962,ev:"North across the Yarkon — Ramat Aviv; east",pop:390000,c:"#7fe06a"},
+    {y:1975,ev:"Suburban north; migration out of the centre",pop:360000,c:"#3fd6b0"},
+    {y:1990,ev:"Post-Soviet aliyah; the centre renewed",pop:340000,c:"#39b6e8"},
+    {y:2019,ev:"City of ~444,000 · Mayor Ron Huldai",pop:443939,c:"#6aa8ff"}
   ];
-  function lcg(seed){return function(){seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296;};}
-  var rnd=lcg(20260921);var pts=[];
-  ERAS.forEach(function(e,ei){e.b.forEach(function(bl){var cx=bl[0],cy=bl[1],r=bl[2],n=bl[3];
-    for(var i=0;i<n;i++){var a=rnd()*Math.PI*2,rr=r*Math.sqrt(rnd());var x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*1.15;
-      if(x<70)x=70+rnd()*8;if(x>500)x=500-rnd()*8;if(y<70)y=70+rnd()*8;if(y>860)y=860-rnd()*8;
-      pts.push({x:x,y:y,era:ei,c:e.c,s:0.9+rnd()*1.6});}});});
-  var coast="M150 872 C120 820 110 760 150 710 C120 650 130 560 110 470 C150 400 120 320 150 250 C130 200 170 150 160 96";
-  var yarkon="M235 96 C248 150 300 150 330 185 C300 210 270 240 300 270";
-  var boundary="M160 96 C230 150 470 120 470 230 C455 320 500 360 470 470 C500 560 450 640 470 720 C440 800 360 820 300 835 C250 846 200 860 150 872";
-  svg.append("path").attr("class","coast").attr("d",coast);
-  svg.append("path").attr("class","coast").attr("d",boundary).style("opacity",0.55);
-  svg.append("path").attr("class","river").attr("d",yarkon);
-  var waveG=svg.append("g");
-  for(var r=0;r<5;r++)for(var c2=0;c2<4;c2++){var wx=40+c2*26,wy=330+r*44;waveG.append("path").attr("class","wave").attr("d","M"+wx+" "+wy+" q5 -5 10 0 t10 0");}
-  var dotsG=svg.append("g");
-  var dots=dotsG.selectAll("rect").data(pts).join("rect").attr("x",d=>d.x).attr("y",d=>d.y).attr("width",d=>d.s).attr("height",d=>d.s).attr("fill",d=>d.c).attr("opacity",0);
-  var yrT=svg.append("text").attr("class","yr").attr("x",40).attr("y",H-120);
-  var evT=svg.append("text").attr("class","ev").attr("x",42).attr("y",H-92);
-  var popT=svg.append("text").attr("class","pop").attr("x",W-40).attr("y",H-150);
-  svg.append("text").attr("class","poplbl").attr("x",W-40).attr("y",H-132).text("No. residents");
-  var popScale=d3.scaleLinear().domain([0,443939]).range([0,150]);var barX=W-30,barTop=H-300,barBot=H-150;
-  svg.append("line").attr("x1",barX).attr("x2",barX).attr("y1",barTop).attr("y2",barBot).attr("stroke","#2a3350").attr("stroke-width",3);
-  var bar=svg.append("line").attr("x1",barX).attr("x2",barX).attr("y1",barBot).attr("y2",barBot).attr("stroke","var(--accent)").attr("stroke-width",3);
+
+  // projection fit to the neighbourhoods (+ a little west for the sea)
+  var pad=46;
+  var fitPts={type:"MultiPoint",coordinates:NB.map(function(d){return [d.lng,d.lat];}).concat([[34.735,32.05],[34.735,32.12]])};
+  var proj=d3.geoMercator().fitExtent([[pad,70],[W-pad,H-90]],fitPts);
+  function P(lng,lat){return proj([lng,lat]);}
+  NB.forEach(function(d){var p=P(d.lng,d.lat);d.px=p[0];d.py=p[1];});
+
+  // sea (west of a coastline) + coastline + Yarkon, by real lon/lat
+  var coastLL=[[34.735,32.045],[34.743,32.058],[34.748,32.072],[34.757,32.088],[34.767,32.100],[34.774,32.108],[34.782,32.118],[34.790,32.128]];
+  var coast=coastLL.map(function(c){return P(c[0],c[1]);});
+  var yarkonLL=[[34.774,32.108],[34.792,32.103],[34.812,32.100],[34.832,32.102]];
+  var yarkon=yarkonLL.map(function(c){return P(c[0],c[1]);});
+  var line=d3.line().curve(d3.curveCatmullRom.alpha(.6));
+  // sea polygon: left of coast to the frame edge
+  var seaPts=[[0,0]].concat(coast).concat([[0,H]]);
+  svg.append("path").attr("class","sea").attr("d","M"+seaPts.map(function(p){return p[0]+","+p[1];}).join("L")+"Z");
+  svg.append("path").attr("class","coast").attr("d",line(coast));
+  svg.append("path").attr("class","river").attr("d",line(yarkon));
+
+  var hullG=svg.append("g"), nbG=svg.append("g");
+
+  function hullFor(year){
+    var pts=NB.filter(function(d){return d.y<=year;}).map(function(d){return [d.px,d.py];});
+    if(pts.length<3) return null;
+    return d3.polygonHull(pts);
+  }
+  // expand a hull slightly around its centroid so it reads as an area, not a tight net
+  function grow(h,f){var cx=d3.mean(h,function(p){return p[0];}),cy=d3.mean(h,function(p){return p[1];});
+    return h.map(function(p){return [cx+(p[0]-cx)*f,cy+(p[1]-cy)*f];});}
+
+  var yrT=svg.append("text").attr("class","yr").attr("x",pad-8).attr("y",H-34);
+  var evT=svg.append("text").attr("class","ev").attr("x",pad-6).attr("y",H-14);
+  var popT=svg.append("text").attr("class","pop").attr("x",W-pad+6).attr("y",H-52);
+  svg.append("text").attr("class","poplbl").attr("x",W-pad+6).attr("y",H-38).text("residents");
+
   function fmt(n){return n.toLocaleString("en-US");}
   var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function show(idx){var e=ERAS[idx];
-    dots.transition().duration(reduce?0:420).attr("opacity",d=>d.era<=idx?(d.era===idx?1:0.82):0);
-    yrT.text(e.y);evT.text(e.ev);popT.text(fmt(e.pop));
-    bar.transition().duration(reduce?0:420).attr("y1",barBot-popScale(e.pop));
-    d3.select("#scrub").property("value",idx);}
-  var leg=d3.select("#legend");ERAS.forEach(function(e){leg.append("div").html('<i style="background:'+e.c+'"></i>'+e.y);});
+
+  function show(idx){
+    // draw cumulative era hulls up to idx (older underneath, newer on top, each its colour)
+    var data=[];
+    for(var i=0;i<=idx;i++){var h=hullFor(ERAS[i].y); if(h) data.push({h:grow(h,1.08),c:ERAS[i].c,i:i});}
+    var sel=hullG.selectAll("path").data(data,function(d){return d.i;});
+    sel.exit().remove();
+    sel.enter().append("path").attr("class","hull").merge(sel)
+      .attr("d",function(d){return "M"+d.h.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1);}).join("L")+"Z";})
+      .attr("fill",function(d){return d.c;})
+      .attr("fill-opacity",function(d){return d.i===idx?0.34:0.2;})
+      .attr("stroke",function(d){return d.c;});
+    // neighbourhood dots + labels for those founded by now
+    var nb=NB.filter(function(d){return d.y<=ERAS[idx].y;});
+    var ns=nbG.selectAll("g").data(nb,function(d){return d.lng+","+d.lat;});
+    var ng=ns.enter().append("g");
+    ng.append("circle").attr("class","nb").attr("cx",function(d){return d.px;}).attr("cy",function(d){return d.py;}).attr("r",1.8);
+    ng.filter(function(d){return d.n;}).append("text").attr("class","nblbl").attr("x",function(d){return d.px+4;}).attr("y",function(d){return d.py+3;}).text(function(d){return d.n;});
+    var e=ERAS[idx];
+    yrT.text(e.y); evT.text(e.ev); popT.text(fmt(e.pop));
+    d3.select("#scrub").property("value",idx);
+  }
+
+  var leg=d3.select("#legend"); ERAS.forEach(function(e){leg.append("div").html('<i style="background:'+e.c+'"></i>'+e.y);});
   var cur=0,timer=null;
   d3.select("#scrub").on("input",function(){stop();cur=+this.value;show(cur);});
-  function step(){cur=(cur+1)%ERAS.length;show(cur);if(cur===ERAS.length-1){stop();}}
-  function play(){stop();d3.select("#play").text("❚❚ Pause");if(cur===ERAS.length-1)cur=0;show(cur);timer=setInterval(step,1100);}
+  function step(){if(cur>=ERAS.length-1){stop();return;}cur++;show(cur);}
+  function play(){stop();d3.select("#play").text("❚❚ Pause");if(cur>=ERAS.length-1){cur=0;hullG.selectAll("path").remove();nbG.selectAll("g").remove();}show(cur);timer=setInterval(step,1200);}
   function stop(){if(timer){clearInterval(timer);timer=null;}d3.select("#play").text("► Play");}
   d3.select("#play").on("click",function(){timer?stop():play();});
   show(0);
