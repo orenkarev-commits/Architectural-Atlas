@@ -126,7 +126,9 @@ export default function Atlas() {
                 color={t.active ? colors.white : colors.terracotta}
                 tint={t.active ? 'rgba(255,255,255,0.42)' : 'rgba(194,83,31,0.22)'}
               />
-              <Text style={[styles.tileLabel, t.active && styles.tileLabelOn]}>{t.label}</Text>
+              <Text style={[styles.tileLabel, t.active && styles.tileLabelOn]} numberOfLines={1} adjustsFontSizeToFit>
+                {t.label}
+              </Text>
             </Pressable>
           ))}
         </View>

@@ -506,7 +506,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.glassBorder,
   },
-  sectionHeadTitle: { ...editorial.cardTitleLg, color: colors.ink },
+  sectionHeadTitle: { ...editorial.cardTitleLg, color: colors.ink, flex: 1, minWidth: 0 },
   sectionHeadIconOn: { borderColor: colors.ink },
 
   architectRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
