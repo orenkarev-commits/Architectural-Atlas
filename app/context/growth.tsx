@@ -17,7 +17,7 @@ const HTML =
     ? require('../../assets/web/tlv-growth.html')
     : { uri: 'file:///android_asset/web/tlv-growth.html' };
 const IMG = require('../../assets/images/context/tlv-growth.jpg');
-const AR = 994 / 1400;
+const AR = 1520 / 2232;
 
 export default function GrowthMap() {
   const { width } = useWindowDimensions();
