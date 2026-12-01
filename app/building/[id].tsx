@@ -97,11 +97,18 @@ function Chapter({ icon, title, children }: { icon: SectionIconName; title: stri
   const toggle = () => setOpen((o) => !o);
   return (
     <View style={styles.section}>
-      <Pressable onPress={toggle} style={styles.sectionHead} accessibilityRole="button" accessibilityState={{ expanded: open }}>
+      <Pressable
+        onPress={toggle}
+        style={({ pressed }) => [styles.sectionHead, pressed && styles.sectionHeadPressed]}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        hitSlop={6}
+      >
         <View style={[styles.sectionHeadIcon, open && styles.sectionHeadIconOn]}>
-          <SectionIcon name={icon} size={22} />
+          <SectionIcon name={icon} size={30} color={open ? colors.white : colors.terracotta} />
         </View>
         <Text style={styles.sectionHeadTitle}>{title}</Text>
+        <Text style={[styles.sectionChevron, open && styles.sectionChevronOpen]}>{open ? '⌃' : '⌄'}</Text>
       </Pressable>
       {children(open, toggle)}
     </View>
@@ -495,19 +502,27 @@ const styles = StyleSheet.create({
 
   // Full, always-visible section with a Bauhaus icon header
   section: { gap: spacing.md },
-  sectionHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  sectionHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.base,
+    paddingVertical: spacing.xs,
+  },
+  sectionHeadPressed: { opacity: 0.6 },
   sectionHeadIcon: {
-    width: 38,
-    height: 38,
-    borderRadius: radii.md,
+    width: 52,
+    height: 52,
+    borderRadius: radii.lg,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.glassFill,
+    backgroundColor: colors.terracottaTint,
     borderWidth: 1,
     borderColor: colors.glassBorder,
   },
+  sectionHeadIconOn: { backgroundColor: colors.terracotta, borderColor: colors.terracotta },
   sectionHeadTitle: { ...editorial.cardTitleLg, color: colors.ink, flex: 1, minWidth: 0 },
-  sectionHeadIconOn: { borderColor: colors.ink },
+  sectionChevron: { ...ui.body, fontSize: 20, color: colors.muted, marginLeft: spacing.xs },
+  sectionChevronOpen: { color: colors.terracotta },
 
   architectRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
   avatar: { width: 44, height: 44, borderRadius: 22, flexShrink: 0 },
