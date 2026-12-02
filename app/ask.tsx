@@ -81,11 +81,11 @@ export default function Ask() {
       <KeyboardAvoidingView
         style={styles.flex}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        keyboardVerticalOffset={0}
+        keyboardVerticalOffset={insets.top}
       >
         <ScrollView
           ref={scrollRef}
-          contentContainerStyle={[styles.content, { paddingTop: insets.top + 56, paddingBottom: spacing.xl }]}
+          contentContainerStyle={[styles.content, { paddingTop: insets.top + 28, paddingBottom: spacing.xl }]}
           keyboardShouldPersistTaps="handled"
           onContentSizeChange={() => scrollRef.current?.scrollToEnd({ animated: true })}
         >

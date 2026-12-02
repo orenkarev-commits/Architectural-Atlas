@@ -153,6 +153,7 @@ export default function Welcome() {
           >
             <Text style={styles.atlasCircleLabel}>Atlas</Text>
           </Pressable>
+          <Text style={styles.atlasHint}>Every building, architect & story</Text>
         </View>
       </Animated.View>
     </MotionGradient>
@@ -221,7 +222,7 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: spacing.lg,
+    gap: spacing.base,
   },
   mapBtnWrap: {
     width: 104,
@@ -277,10 +278,10 @@ const styles = StyleSheet.create({
 
   // The Atlas button — a glass circle, a touch smaller than the map button, centred.
   atlasCircle: {
-    marginTop: spacing.md,
-    width: 82,
-    height: 82,
-    borderRadius: 41,
+    marginTop: spacing.lg,
+    width: 86,
+    height: 86,
+    borderRadius: 43,
     backgroundColor: 'rgba(255,255,255,0.20)',
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.7)',
@@ -298,5 +299,11 @@ const styles = StyleSheet.create({
     letterSpacing: 0.3,
     color: CREAM,
     fontWeight: '700',
+  },
+  atlasHint: {
+    ...ui.metadataSmall,
+    color: 'rgba(251,243,234,0.82)',
+    textAlign: 'center',
+    marginTop: 2,
   },
 });
