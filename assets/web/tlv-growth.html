@@ -35,7 +35,7 @@
     <div class="hud"><div class="yr" id="yr"></div><div class="ev" id="ev"></div></div>
     <div class="cnt"><div class="n" id="cnt"></div><div class="l">buildings built</div></div>
   </div>
-  <div class="controls"><button id="play">► Play</button><input id="scrub" type="range" min="1900" max="2025" value="1900" step="1"></div>
+  <div class="controls"><button id="play">► Play</button><input id="scrub" type="range" min="1900" max="2025" value="1930" step="1"></div>
   <div class="legend"><span>1900</span><div class="ramp"></div><span>2025</span></div>
   <p class="note">Source: Tel Aviv-Yafo municipal GIS (building footprints, year-built field). Coloured by decade built. Coast and the Yarkon traced to the real shoreline.</p>
 </div>
@@ -52,7 +52,7 @@ var yarkLL=[[34.774,32.108],[34.793,32.103],[34.814,32.100],[34.835,32.101]];
 function layout(){
   Wc=cv.clientWidth;Hc=Math.round(Wc*1.3);dpr=Math.min(window.devicePixelRatio||1,2);
   cv.style.height=Hc+"px";cv.width=Wc*dpr;cv.height=Hc*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-  proj=d3.geoMercator().fitExtent([[14,14],[Wc-14,Hc-14]],ext);
+  proj=d3.geoMercator().fitExtent([[-Math.round(Wc*0.15),-Math.round(Hc*0.12)],[Wc+Math.round(Wc*0.15),Hc+Math.round(Hc*0.04)]],ext);
   PR=P.map(function(b){var r=b[1],out=[];for(var i=0;i<r.length;i+=2){var p=proj([r[i],r[i+1]]);out.push(p[0],p[1]);}return [b[0],out];});
 }
 function base(){
@@ -79,16 +79,16 @@ function addYear(year){ // incremental: draw only this year's footprints
 }
 function labels(year,n){
   document.getElementById("yr").textContent=year;
-  var cnt=document.getElementById("cnt");cnt.querySelector(".n").textContent=n.toLocaleString("en-US");cnt.dataset.n=n;
+  var cnt=document.getElementById("cnt");if(cnt){cnt.textContent=n.toLocaleString("en-US");cnt.dataset.n=n;}
   var ev="";for(var k=0;k<EVENTS.length;k++){if(EVENTS[k][0]<=year)ev=EVENTS[k][1];}document.getElementById("ev").textContent=ev;
   d3.select("#scrub").property("value",year);
 }
-function init(){layout();full(1900);}
-var cur=1900,timer=null;
+function init(){layout();cur=1930;full(1930);}
+var cur=1930,timer=null;
 d3.select("#scrub").on("input",function(){stop();cur=+this.value;full(cur);});
-function step(){if(cur>=2025){stop();return;}cur+=1;addYear(cur);}
-function play(){stop();d3.select("#play").text("❚❚ Pause");if(cur>=2025){cur=1900;full(1900);}d3.select("#play").text("❚❚ Pause");timer=setInterval(step,60);}
-function stop(){if(timer){clearInterval(timer);timer=null;}d3.select("#play").text("► Play");}
+function step(){if(cur>=2025){stop();return;}cur+=1;addYear(cur);var d=(cur>=1909&&cur<=1965)?260:80;timer=setTimeout(step,d);}
+function play(){stop();if(cur>=2025){cur=1908;full(1908);}d3.select("#play").text("❚❚ Pause");timer=setTimeout(step,200);}
+function stop(){if(timer){clearTimeout(timer);timer=null;}d3.select("#play").text("► Play");}
 d3.select("#play").on("click",function(){timer?stop():play();});
 window.addEventListener("resize",function(){layout();full(cur);});
 init();
