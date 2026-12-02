@@ -110,7 +110,7 @@ function Chapter({ icon, title, children }: { icon: SectionIconName; title: stri
         <Text style={styles.sectionHeadTitle}>{title}</Text>
         <Text style={[styles.sectionChevron, open && styles.sectionChevronOpen]}>{open ? '⌃' : '⌄'}</Text>
       </Pressable>
-      {children(open, toggle)}
+      {open ? <View style={styles.sectionBody}>{children(open, toggle)}</View> : null}
     </View>
   );
 }
@@ -523,6 +523,7 @@ const styles = StyleSheet.create({
   sectionHeadTitle: { ...editorial.cardTitleLg, color: colors.ink, flex: 1, minWidth: 0 },
   sectionChevron: { ...ui.body, fontSize: 20, color: colors.muted, marginLeft: spacing.xs },
   sectionChevronOpen: { color: colors.terracotta },
+  sectionBody: { gap: spacing.md },
 
   architectRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
   avatar: { width: 44, height: 44, borderRadius: 22, flexShrink: 0 },
