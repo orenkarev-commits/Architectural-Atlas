@@ -26,9 +26,9 @@ type Img = { src: any; ar: number; title: string; caption: string };
 const AERIAL: Img = {
   src: require('../../assets/images/context/tlv-aerial-1930s.jpg'),
   ar: 2400 / 1566,
-  title: 'The seafront, early 1930s',
+  title: 'Herbert Samuel Square — the seafront, early 1930s',
   caption:
-    'Looking down the beach as the first Hebrew city fills the dunes — eclectic villas with their domes and arcades, the sea on one side and open sand on the other. (Library of Congress, Air Views of Palestine.)',
+    'The city at the peak of its Eclectic building boom — villas with their domes and arcades crowding the shoreline along Herbert Samuel — just before the International Style took over as the language of the next, far larger expansion. (Library of Congress, Air Views of Palestine.)',
 };
 
 const NORDIYA: Img = {

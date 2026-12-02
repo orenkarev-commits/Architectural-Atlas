@@ -10,10 +10,10 @@ export interface ContextTopic { key: string; title: string; body: string; keywor
 export const contextImages: ContextImage[] = [
   {
     key: 'aerial',
-    title: 'The seafront, early 1930s (Library of Congress aerial)',
+    title: 'Herbert Samuel Square — the seafront, early 1930s',
     description:
-      'An aerial photograph looking down the beach as the first Hebrew city fills the dunes — eclectic villas with their domes and arcades, the sea on one side and open sand on the other. From the Library of Congress “Air Views of Palestine” series, near the San Remo Hotel.',
-    keywords: ['aerial', 'seafront', 'beach', 'dunes', 'library of congress', 'air views', 'san remo', '1930s', 'old photo'],
+      'An aerial photograph of Herbert Samuel Square and the seafront, showing the city at the peak of its Eclectic building boom — villas with their domes and arcades crowding the shoreline, the sea on one side and open sand still on the other — just before the International Style took over as the primary language of the next, far larger expansion. From the Library of Congress “Air Views of Palestine” series.',
+    keywords: ['aerial', 'seafront', 'beach', 'dunes', 'herbert samuel', 'library of congress', 'air views', 'san remo', '1930s', 'old photo', 'eclectic boom'],
   },
   {
     key: 'niemeyer',
