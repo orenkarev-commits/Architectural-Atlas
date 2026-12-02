@@ -2,6 +2,10 @@ import { buildings } from '../data/buildings';
 import { architects } from '../data/architects';
 import { terms } from '../data/terms';
 import { stories } from '../data/stories';
+import { journeys, journeyFor, whoTrainedIn, crossedPathsWith, trainingCities, type JourneyArchitect } from '../data/journeys';
+import { contextImages, contextTopics } from '../data/context';
+import { fieldGuideFor } from '../data/fieldGuides';
+import { askArchitect } from '../data/askArchitect';
 import type { AtlasAnswer, Citation } from './assistant';
 
 // A free, on-device "Ask the Atlas": no AI model, no network, no cost. It reads the
@@ -105,13 +109,63 @@ function findStory(q: string) {
 function architectAnswer(architect: any): AtlasAnswer {
   const theirs = B.filter((b) => surname(b.architect) === surname(architect.name));
   const yrs = architect.years && architect.years !== 'Not yet documented' ? ` (${architect.years})` : '';
-  const sig = architect.signature?.work && architect.signature?.note ? ` His signature work, ${architect.signature.work}: ${architect.signature.note}` : '';
+  const sig = architect.signature?.work && architect.signature?.note ? ` Their signature work, ${architect.signature.work}: ${architect.signature.note}` : '';
   const inAtlas = theirs.length ? ` In the Atlas: ${theirs.map((b) => b.name).join(', ')}.` : '';
+  const j = journeyFor(architect.name);
+  const path = j ? ` Their journey: ${journeySentence(j)}.` : '';
+  const said = askArchitect[architect.name as keyof typeof askArchitect];
+  const quote = said ? ` Asked “${said.question}”, ${architect.name} answered: “${said.answer}”.` : '';
   return {
-    answer: `${architect.name}${yrs} — ${architectBrief(architect)}${inAtlas}${sig}`.trim(),
+    answer: `${architect.name}${yrs} — ${architectBrief(architect)}${inAtlas}${path}${sig}${quote}`.trim(),
     citations: [citeArch(architect), ...theirs.map(cite)],
     mapFocus: theirs.map((b) => b.id),
   };
+}
+
+/** Any journeys person named in the question (Atlas or wider Circle). */
+function findJourneyPerson(q: string): JourneyArchitect | null {
+  const nq = q.toLowerCase();
+  let best: JourneyArchitect | null = null, bestLen = 0;
+  for (const j of journeys) {
+    const full = j.name.toLowerCase();
+    const sur = surname(j.name);
+    const hit = nq.includes(full) ? full.length : (sur.length > 3 && new RegExp(`\\b${sur}\\b`).test(nq)) ? sur.length : 0;
+    if (hit > bestLen) { bestLen = hit; best = j; }
+  }
+  return best;
+}
+/** A city named in the question, drawn from the journeys atlas of places. */
+function findCity(q: string): string | null {
+  const nq = q.toLowerCase();
+  const cities = Array.from(new Set(journeys.flatMap((j) => j.stops.map((s) => s.city))));
+  let found: string | null = null;
+  for (const c of cities) if (new RegExp(`\\b${c.toLowerCase().replace(/[.]/g, '\\.')}\\b`).test(nq)) { if (!found || c.length > found.length) found = c; }
+  return found;
+}
+function findContextImage(q: string) {
+  const nq = q.toLowerCase();
+  return contextImages.find((c) => c.keywords.some((k) => nq.includes(k))) ?? null;
+}
+function findContextTopic(q: string) {
+  const nq = q.toLowerCase();
+  let best: any = null, bestScore = 0;
+  for (const t of contextTopics) {
+    const s = t.keywords.filter((k) => nq.includes(k)).length;
+    if (s > bestScore) { bestScore = s; best = t; }
+  }
+  return bestScore > 0 ? best : null;
+}
+/** One human sentence describing where an architect came from and trained. */
+function journeySentence(j: JourneyArchitect): string {
+  const birth = j.stops.find((s) => s.type === 'birth');
+  const study = Array.from(new Set(j.stops.filter((s) => s.type === 'study').map((s) => s.city)));
+  const practice = Array.from(new Set(j.stops.filter((s) => s.type === 'practice').map((s) => s.city)));
+  const parts: string[] = [];
+  if (birth) parts.push(`born in ${birth.city}`);
+  if (study.length) parts.push(`studied in ${study.join(', ')}`);
+  if (practice.length) parts.push(`worked in ${practice.join(', ')}`);
+  parts.push('came to Tel Aviv');
+  return parts.join(', ').replace(/,([^,]*)$/, ', and$1');
 }
 
 function cite(b: any): Citation { return { type: 'building', id: b.id, name: b.name }; }
@@ -135,7 +189,7 @@ function architectBrief(a: any): string {
 export function answerLocally(question: string): AtlasAnswer {
   const q = question.trim();
   const nq = q.toLowerCase();
-  if (!q) return { answer: 'Ask me about a building, an architect, a style, a story or a material — e.g. “who built Engel House?”, “what is kurkar?”, or “show me the Eclectic buildings”.', citations: [], mapFocus: [] };
+  if (!q) return { answer: 'I\'m the Atlas\'s guide. I can tell you about any Tel Aviv building here, the architects who made it and the cities they trained in, the stories hidden inside them, the dictionary of how they were built, and the growth of the city itself.', citations: [], mapFocus: [] };
 
   const building = findBuilding(q);
   const architect = findArchitect(q);
@@ -148,6 +202,64 @@ export function answerLocally(question: string): AtlasAnswer {
   const wantsWhy = /(why|matter|important|significan|impact|special|influence|notable|interesting)/.test(nq);
   const wantsStory = /(story|secret|hidden|happened|strange|surprising|tale|really going on)/.test(nq);
   const wantsList = /(all |which |list |how many |what buildings|buildings by|works by|examples)/.test(nq);
+  const wantsFeatures = /(feature|detail|recogni[sz]e|what (can|do|should) i see|reading the front|look for|spot|tell.*apart|identif)/.test(nq);
+  const wantsSaid = /(say|said|words|view|believe|motto|quote|put it)/.test(nq);
+  const wantsConnection = /(cross(ed)? paths|same (city|school|place|time)|studi?e?d? together|trained together|connection|knew each other|know each other|\bmet\b|overlap|contemporar|together)/.test(nq);
+  const listish = wantsList || /\b(show|list|which|buildings)\b/.test(nq);
+  const cityNamed = findCity(q);
+  const jPeople = journeys.filter((j) => {
+    const sur = surname(j.name);
+    return nq.includes(j.name.toLowerCase()) || (sur.length > 3 && new RegExp(`\\b${sur}\\b`).test(nq));
+  });
+
+  // ── what an architect said (their recorded words) ─────────────────────────
+  if (wantsSaid && architect) {
+    const said = askArchitect[architect.name as keyof typeof askArchitect];
+    if (said) {
+      return {
+        answer: `Asked “${said.question}”, ${architect.name} answered: “${said.answer}”${said.date ? ` (${said.date})` : ''}. ${said.context ?? ''}`.trim(),
+        citations: [citeArch(architect)],
+        mapFocus: [],
+      };
+    }
+  }
+
+  // ── connections: who crossed paths, who trained where ─────────────────────
+  if (wantsConnection && jPeople.length >= 2) {
+    const [a, b] = jPeople;
+    const shared = trainingCities(a).filter((c) => trainingCities(b).map((x) => x.toLowerCase()).includes(c.toLowerCase()));
+    const answer = shared.length
+      ? `${a.name} and ${b.name} both trained in ${shared.join(' and ')} — their paths crossed there before Tel Aviv.`
+      : `${a.name} (${journeySentence(a)}) and ${b.name} (${journeySentence(b)}) belonged to the same generation, but the Atlas doesn't record them in the same city.`;
+    return { answer, citations: [a, b].filter((x) => A.some((ar) => surname(ar.name) === surname(x.name))).map((x) => ({ type: 'architect', id: null, name: x.name } as Citation)), mapFocus: [] };
+  }
+  if (wantsConnection && jPeople.length === 1) {
+    const crossed = crossedPathsWith(jPeople[0].name).slice(0, 6);
+    const answer = crossed.length
+      ? `${jPeople[0].name} shared a training city with ${crossed.map((c) => `${c.name} (${c.cities.join(', ')})`).join('; ')}.`
+      : `${jPeople[0].name} (${journeySentence(jPeople[0])}) doesn't share a documented training city with another architect in the Atlas.`;
+    return { answer, citations: [], mapFocus: [] };
+  }
+  if (cityNamed && (wantsConnection || /\b(who|which architect|study|studied|train|from|educated)\b/.test(nq)) && !building) {
+    const there = whoTrainedIn(cityNamed);
+    if (there.length) {
+      return {
+        answer: `Architects in the Atlas who studied or worked in ${cityNamed}: ${there.map((j) => `${j.name}${j.dates ? ` (${j.dates})` : ''}`).join(', ')}.`,
+        citations: there.filter((j) => A.some((ar) => surname(ar.name) === surname(j.name))).map((j) => ({ type: 'architect', id: null, name: j.name } as Citation)),
+        mapFocus: [],
+      };
+    }
+  }
+
+  // ── context: a picture or a theme of the city's growth ────────────────────
+  const ctxImg = findContextImage(q);
+  if (ctxImg && !building && !architect) {
+    return { answer: `${ctxImg.title}. ${ctxImg.description}`, citations: [], mapFocus: [] };
+  }
+  const ctxTopic = findContextTopic(q);
+  if (ctxTopic && !building && !architect && !listish && !term) {
+    return { answer: `${ctxTopic.title} — ${ctxTopic.body}`, citations: [], mapFocus: [] };
+  }
 
   // ── define a term / material (own its own, or inside a building) ───────────
   if (term && (wantsMaterials || !building || new RegExp(`what (is|are|does)`).test(nq) || /\bmean/.test(nq)) && !wantsWho) {
@@ -222,6 +334,21 @@ export function answerLocally(question: string): AtlasAnswer {
     if (wantsStory && story) {
       return { answer: `${story.title} — ${story.reveal}`, citations: cites, mapFocus: [building.id] };
     }
+    if (wantsFeatures) {
+      const guides = fieldGuideFor(building.id);
+      const pins = guides.flatMap((g) => g.pins);
+      if (pins.length) {
+        return {
+          answer: `Reading the front of ${building.name}, the Atlas points out: ${pins.map((p) => `${p.term} — ${firstN(p.note, 1)}`).join(' · ')}`,
+          citations: cites,
+          mapFocus: [building.id],
+        };
+      }
+      const feat = T.filter((t) => (t.seenAt ?? []).includes(building.name) && (t.category === 'element' || t.category === 'construction'));
+      if (feat.length) {
+        return { answer: `Features to recognise at ${building.name}: ${feat.map((t) => `${String(t.term).replace(/\s*\(.*\)$/, '')} (${firstN(t.definition, 1)})`).join(' · ')}`, citations: cites, mapFocus: [building.id] };
+      }
+    }
     if (wantsWhy) {
       const tail = story ? ` ${story.title}: ${firstN(story.reveal, 1)}` : '';
       return { answer: `${firstN(building.whyItMatters, 3)}${tail}`.trim(), citations: cites, mapFocus: [building.id] };
@@ -238,6 +365,18 @@ export function answerLocally(question: string): AtlasAnswer {
 
   // ── an architect on their own ─────────────────────────────────────────────
   if (architect) return architectAnswer(architect);
+
+  // ── a wider-Circle architect, known from the journeys but no Atlas page ────
+  const jp = findJourneyPerson(q);
+  if (jp && !A.some((a) => surname(a.name) === surname(jp.name))) {
+    const crossed = crossedPathsWith(jp.name).slice(0, 4);
+    const cross = crossed.length ? ` They shared a training city with ${crossed.map((c) => c.name).join(', ')}.` : '';
+    return {
+      answer: `${jp.name}${jp.dates ? ` (${jp.dates})` : ''} was part of the circle of architects who built Tel Aviv. Their journey: ${journeySentence(jp)}.${cross} The Atlas doesn't hold a building by them yet — but you can trace their path on the architects' journeys map.`,
+      citations: [],
+      mapFocus: [],
+    };
+  }
 
   // ── a story, matched by keyword ───────────────────────────────────────────
   const story = findStory(q);
@@ -266,8 +405,11 @@ export function answerLocally(question: string): AtlasAnswer {
     return { answer: lead, citations: hits.map((h) => cite(h.b)), mapFocus: hits.map((h) => h.b.id) };
   }
 
+  // Last resort — still a human reply, never a bounce-back question. Offer the real
+  // shape of the collection so the person has somewhere true to go next.
+  const sampleB = B.slice(0, 3).map((b) => b.name).join(', ');
   return {
-    answer: `I can only answer from the Atlas, and I don't have that yet. Try a building (e.g. “Engel House”), an architect, a style like Eclectic or International, a story, or a material such as kurkar or silicate brick.`,
+    answer: `I don't have anything on that in the Atlas yet. What I do hold is ${B.length} Tel Aviv buildings — ${sampleB} and more — with their architects and the European cities they came from, the stories inside them, and a dictionary of how they were built. Name any building, architect, style, material or story and I'll tell you what we know.`,
     citations: [],
     mapFocus: [],
   };
