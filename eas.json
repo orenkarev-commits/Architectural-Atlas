@@ -22,7 +22,7 @@
       "extends": "preview",
       "distribution": "store",
       "autoIncrement": true,
-      "channel": "preview"
+      "channel": "v2"
     },
     "production": {
       "autoIncrement": true,
