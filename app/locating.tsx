@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { router, useLocalSearchParams } from 'expo-router';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import MapView from 'react-native-maps';
 import { MapStyled } from '../components/MapStyled';
 import { LocatingPin } from '../components/LocatingPin';
@@ -41,8 +41,10 @@ export default function Locating() {
     };
   }, [building]);
 
+  // Opened without a valid building (a stale link, a reload, a direct URL): go to the atlas
+  // instead of showing a blank screen.
   if (!building) {
-    return null;
+    return <Redirect href="/atlas" />;
   }
 
   return (

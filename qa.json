@@ -1,0 +1,6 @@
+{"dynamic": {
+  "/building/[id]": {"file": "data/buildings.ts", "regex": "^ {4}id: (\\d+),"},
+  "/architects/[name]": {"file": "data/architects.ts", "regex": "^ {4}name: '([^']+)'", "encode": true},
+  "/story/[id]": {"file": "data/stories.ts", "regex": "^ {4}id: '([^']+)'"},
+  "/style/[name]": {"file": "data/styles.ts", "regex": "^ {4}name: '([^']+)'", "encode": true}
+}}

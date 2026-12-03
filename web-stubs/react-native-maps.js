@@ -7,8 +7,9 @@
 const React = require('react');
 const { View, Text } = require('react-native');
 
-const LEAFLET_JS = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-const LEAFLET_CSS = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+// Two CDNs: if unpkg drops a request, cdnjs serves the same 1.9.4 files.
+const LEAFLET_JS = ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.js', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js'];
+const LEAFLET_CSS = ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css'];
 const DARK = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
 const TILES = `https://{s}.basemaps.cartocdn.com/${DARK ? 'dark_all' : 'light_all'}/{z}/{x}/{y}{r}.png`;
 
@@ -18,16 +19,27 @@ function loadLeaflet() {
   if (window.L) return Promise.resolve(window.L);
   if (leafletPromise) return leafletPromise;
   leafletPromise = new Promise((resolve, reject) => {
-    const css = document.createElement('link');
-    css.rel = 'stylesheet';
-    css.href = LEAFLET_CSS;
-    document.head.appendChild(css);
-    const s = document.createElement('script');
-    s.src = LEAFLET_JS;
-    s.async = true;
-    s.onload = () => resolve(window.L);
-    s.onerror = () => reject(new Error('leaflet failed'));
-    document.head.appendChild(s);
+    const addCss = (i) => {
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = LEAFLET_CSS[i];
+      if (i + 1 < LEAFLET_CSS.length) css.onerror = () => { css.remove(); addCss(i + 1); };
+      document.head.appendChild(css);
+    };
+    const addJs = (i) => {
+      const s = document.createElement('script');
+      s.src = LEAFLET_JS[i];
+      s.async = true;
+      s.onload = () => resolve(window.L);
+      s.onerror = () => {
+        s.remove();
+        if (i + 1 < LEAFLET_JS.length) addJs(i + 1);
+        else { leafletPromise = null; reject(new Error('leaflet failed')); }
+      };
+      document.head.appendChild(s);
+    };
+    addCss(0);
+    addJs(0);
   });
   return leafletPromise;
 }
@@ -297,8 +309,8 @@ const MapView = React.forwardRef(function MapView(props, ref) {
 
   return React.createElement(
     View,
-    { style: props.style },
-    React.createElement('div', { ref: containerRef, style: { width: '100%', height: '100%' } })
+    { style: [{ overflow: 'hidden' }, props.style] },
+    React.createElement('div', { ref: containerRef, style: { width: '100%', height: '100%', overflow: 'hidden' } })
   );
 });
 
