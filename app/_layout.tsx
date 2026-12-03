@@ -1,6 +1,8 @@
+import 'react-native-gesture-handler';
 import React, { useEffect, useState } from 'react';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AtlasProvider } from '../context/AtlasContext';
 import { HomeButton } from '../components/HomeButton';
@@ -25,12 +27,14 @@ export default function RootLayout() {
   }
 
   return (
-    <SafeAreaProvider>
-      <AtlasProvider>
-        <Stack screenOptions={{ headerShown: false }} />
-        <HomeButton />
-        {!splashDone && <SplashOverlay onDone={() => setSplashDone(true)} />}
-      </AtlasProvider>
-    </SafeAreaProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <AtlasProvider>
+          <Stack screenOptions={{ headerShown: false }} />
+          <HomeButton />
+          {!splashDone && <SplashOverlay onDone={() => setSplashDone(true)} />}
+        </AtlasProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }
