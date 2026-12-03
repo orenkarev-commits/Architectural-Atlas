@@ -8,7 +8,8 @@ export type SectionIconName =
   | 'life'
   | 'materials'
   | 'archive'
-  | 'architect';
+  | 'architect'
+  | 'guide';
 
 /**
  * Bauhaus section icons — primary shapes in two tones (a nod to the White City's
@@ -72,6 +73,13 @@ export function SectionIcon({
         <>
           <Path d="M12 4 L18.5 19 L5.5 19 Z" fill={t} />
           <Circle cx={12} cy={7.2} r={2.4} fill={color} />
+        </>
+      )}
+      {name === 'guide' && (
+        <>
+          <Circle cx={10} cy={10} r={6.2} fill={t} />
+          <Circle cx={10} cy={10} r={3} fill={color} />
+          <Rect x={14.2} y={14.2} width={6.4} height={2.6} rx={1.3} fill={color} transform="rotate(45 15 15)" />
         </>
       )}
     </Svg>

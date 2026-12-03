@@ -6,7 +6,6 @@ import { Marker } from 'react-native-maps';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { MapStyled } from '../../components/MapStyled';
 import { BackButton } from '../../components/BackButton';
-import { CollapsibleSection } from '../../components/CollapsibleSection';
 import { SectionIcon, type SectionIconName } from '../../components/SectionIcon';
 import { PrimaryButton } from '../../components/PrimaryButton';
 import { buildings } from '../../data/buildings';
@@ -329,30 +328,33 @@ export default function BuildingDetail() {
           {/* The Archive opens first, directly under the architect; then the Story, then
               Why it Matters, Life, Materials. */}
           {plans.length > 0 ? (
-            <CollapsibleSection title="From the archive" defaultOpen>
-              {plans.map((plan, i) => (
-                <View key={i} style={styles.planBlock}>
-                  <Pressable onPress={() => setActivePlan(plan)}>
-                    <Image source={plan.src} style={styles.planImage} resizeMode="contain" />
-                    <View style={styles.zoomHint}>
-                      <Text style={styles.zoomHintText}>Tap to enlarge</Text>
+            <Chapter icon="archive" title="From the archive">
+              {() => (
+                <>
+                  {plans.map((plan, i) => (
+                    <View key={i} style={styles.planBlock}>
+                      <Pressable onPress={() => setActivePlan(plan)}>
+                        <Image source={plan.src} style={styles.planImage} resizeMode="contain" />
+                        <View style={styles.zoomHint}>
+                          <Text style={styles.zoomHintText}>Tap to enlarge</Text>
+                        </View>
+                      </Pressable>
+                      <Text style={styles.planKind}>
+                        {PLAN_KIND_LABEL[plan.kind]}
+                        {plan.year ? ` · ${plan.year}` : ''}
+                      </Text>
+                      <Text style={styles.planCaption}>{plan.caption}</Text>
                     </View>
-                  </Pressable>
-                  <Text style={styles.planKind}>
-                    {PLAN_KIND_LABEL[plan.kind]}
-                    {plan.year ? ` · ${plan.year}` : ''}
-                  </Text>
-                  <Text style={styles.planCaption}>{plan.caption}</Text>
-                </View>
-              ))}
-            </CollapsibleSection>
+                  ))}
+                </>
+              )}
+            </Chapter>
           ) : null}
 
           {guides.length > 0 ? (
-            <View style={styles.section}>
-              <Text style={styles.sectionHeadTitle}>Reading the front</Text>
-              {guides.map(({ g, src }, i) => <FieldGuideView key={i} guide={g} src={src} />)}
-            </View>
+            <Chapter icon="guide" title="Reading the front">
+              {() => <>{guides.map(({ g, src }, i) => <FieldGuideView key={i} guide={g} src={src} />)}</>}
+            </Chapter>
           ) : null}
 
           {/* Every topic shown in full, each under its Bauhaus icon — rich and complete. */}

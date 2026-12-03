@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Keyboard, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -58,6 +58,7 @@ export default function Welcome() {
   const insets = useSafeAreaInsets();
 
   const fade = useSharedValue(0);
+  const lift = useSharedValue(0);
   const hasFadedOnce = useRef(false);
   useEffect(() => {
     if (!hasFadedOnce.current) {
@@ -65,7 +66,19 @@ export default function Welcome() {
       hasFadedOnce.current = true;
     }
   }, [fade]);
-  const fadeStyle = useAnimatedStyle(() => ({ opacity: fade.value }));
+  useEffect(() => {
+    const showEvt = Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow';
+    const hideEvt = Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide';
+    const onShow = (e: any) => {
+      const kb = e?.endCoordinates?.height ?? 300;
+      lift.value = withTiming(-Math.min(kb * 0.6, 220), { duration: 260, easing: Easing.out(Easing.ease) });
+    };
+    const onHide = () => { lift.value = withTiming(0, { duration: 220, easing: Easing.out(Easing.ease) }); };
+    const s1 = Keyboard.addListener(showEvt, onShow);
+    const s2 = Keyboard.addListener(hideEvt, onHide);
+    return () => { s1.remove(); s2.remove(); };
+  }, [lift]);
+  const fadeStyle = useAnimatedStyle(() => ({ opacity: fade.value, transform: [{ translateY: lift.value }] }));
 
   const suggestions = query.trim() ? suggest(query, buildings, architects) : [];
 

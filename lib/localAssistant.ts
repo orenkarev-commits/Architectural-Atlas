@@ -350,15 +350,14 @@ export function answerLocally(question: string): AtlasAnswer {
       }
     }
     if (wantsWhy) {
-      const tail = story ? ` ${story.title}: ${firstN(story.reveal, 1)}` : '';
-      return { answer: `${firstN(building.whyItMatters, 3)}${tail}`.trim(), citations: cites, mapFocus: [building.id] };
+      return { answer: firstN(building.whyItMatters, 2), citations: cites, mapFocus: [building.id] };
     }
-    // general "tell me about" — a composed brief, not a dump
+    // general "tell me about" — a short, answer-shaped brief; the citation chips open
+    // the full record, so this stays to a couple of sentences rather than a wall.
     const bits = [
       buildingLine(building),
-      building.whyItMatters ? firstN(building.whyItMatters, 2) : '',
-      arch ? `Its architect, ${arch.name}: ${firstN(architectBrief(arch), 1)}` : '',
-      story ? `There's a story here — ${story.title}: ${firstN(story.reveal, 1)}` : '',
+      building.whyItMatters ? firstN(building.whyItMatters, 1) : '',
+      story ? `It also hides a story — ${story.title}.` : '',
     ].filter(Boolean);
     return { answer: bits.join(' '), citations: cites, mapFocus: [building.id] };
   }
