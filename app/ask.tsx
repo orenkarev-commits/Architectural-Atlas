@@ -1,3 +1,5 @@
+// STAGED for the next native build (needs react-native-keyboard-controller, not in the Dec 2 binary).
+// Move back to app/ask.tsx once a build with keyboard-controller is the installed binary.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { GiftedChat, Bubble, InputToolbar, Composer, Send, type IMessage } from 'react-native-gifted-chat';
@@ -5,8 +7,9 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BackButton } from '../components/BackButton';
 import { MotionGradient } from '../components/MotionGradient';
-import { askAtlas, assistantEnabled, type ChatMsg, type Citation } from '../lib/assistant';
-import { answerLocally } from '../lib/localAssistant';
+import type { Citation } from '../lib/assistant';
+import { chatTurn, emptyMemory } from '../lib/chat/atlasChat';
+import type { ChatMemory } from '../lib/chat/engine';
 import { colors, radii, spacing } from '../theme/tokens';
 import { editorial, ui } from '../theme/typography';
 
@@ -29,20 +32,18 @@ export default function Ask() {
   const [typing, setTyping] = useState(false);
   const started = useRef(false);
 
-  const reply = useCallback(async (question: string, history: Msg[]) => {
+  // Conversation memory (what "it", "he" and "the one next to it" point at) lives here,
+  // on the device; nothing is sent anywhere.
+  const memory = useRef<ChatMemory>(emptyMemory);
+
+  const reply = useCallback(async (question: string, _history: Msg[]) => {
     setTyping(true);
     let res;
     try {
-      if (assistantEnabled) {
-        const h: ChatMsg[] = [...history]
-          .reverse()
-          .map((m) => ({ role: m.user._id === ME._id ? 'user' : 'assistant', content: String(m.text) }));
-        res = await askAtlas([...h, { role: 'user', content: question }]);
-      } else {
-        res = answerLocally(question);
-      }
+      res = chatTurn(question, memory.current);
+      memory.current = res.memory;
     } catch {
-      res = { answer: 'Something went wrong answering that — try rephrasing.', citations: [], mapFocus: [] };
+      res = { answer: 'Something went wrong answering that. Try rephrasing.', citations: [], mapFocus: [] };
     }
     const bot: Msg = {
       _id: Math.random().toString(36).slice(2),

@@ -1,0 +1,482 @@
+[
+ {
+  "name": "plain who designed",
+  "turns": [
+   {
+    "say": "who designed engel house",
+    "entity": "Engel House",
+    "has": [
+     "Ze'ev Rechter"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "misspelled building",
+  "turns": [
+   {
+    "say": "who desinged the engle house?",
+    "entity": "Engel House",
+    "has": [
+     "Rechter"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "misspelled architect",
+  "turns": [
+   {
+    "say": "what did magidovich build",
+    "has": [
+     "Magidovitch",
+     "Great Synagogue"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "loose lowercase",
+  "turns": [
+   {
+    "say": "pagoda thing on king albert sq, who made it",
+    "entity": "Pagoda House",
+    "has": [
+     "Alexander Levy"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Hebrew who designed",
+  "turns": [
+   {
+    "say": "מי תכנן את בית ביאליק?",
+    "entity": "Beit Bialik",
+    "has": [
+     "Joseph Minor",
+     "מתוך האטלס"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Hebrew when built",
+  "turns": [
+   {
+    "say": "מתי נבנה היכל העצמאות",
+    "entity": "Independence Hall",
+    "has": [
+     "1909"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Hebrew architect surname",
+  "turns": [
+   {
+    "say": "ספר לי על רכטר",
+    "has": [
+     "Rechter"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Hebrew style list",
+  "turns": [
+   {
+    "say": "אילו בניינים אקלקטי יש",
+    "has": [
+     "Eclectic"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "mixed language",
+  "turns": [
+   {
+    "say": "who built מגדל המים",
+    "entity": "Haganah Water Tower",
+    "has": [
+     "Arpad Gut"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "mixed street",
+  "turns": [
+   {
+    "say": "the house at 84 רוטשילד",
+    "entity": "Engel House"
+   }
+  ]
+ },
+ {
+  "name": "Bauhaus synonym",
+  "turns": [
+   {
+    "say": "show me bauhaus buildings",
+    "has": [
+     "International Style"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "white city",
+  "turns": [
+   {
+    "say": "white city houses?",
+    "has": [
+     "International Style"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "term define",
+  "turns": [
+   {
+    "say": "what are pilotis",
+    "has": [
+     "Pilotis",
+     "Engel House"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Hebrew term",
+  "turns": [
+   {
+    "say": "מה זה פילוטיס",
+    "has": [
+     "Pilotis"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "materials",
+  "turns": [
+   {
+    "say": "what is beit hateomim made of",
+    "has": [
+     "silicate"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "follow-up it (who)",
+  "turns": [
+   {
+    "say": "tell me about liebling house",
+    "entity": "Liebling House"
+   },
+   {
+    "say": "and who designed it?",
+    "entity": "Liebling House",
+    "has": [
+     "Dov Karmi"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "follow-up he (person)",
+  "turns": [
+   {
+    "say": "who designed the great synagogue",
+    "has": [
+     "Magidovitch"
+    ]
+   },
+   {
+    "say": "what else did he build?",
+    "has": [
+     "Cinema Esther"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "follow-up next to it",
+  "turns": [
+   {
+    "say": "engel house",
+    "entity": "Engel House"
+   },
+   {
+    "say": "and who designed the one next to it?",
+    "entity": "Brown–Rabinsky House",
+    "has": [
+     "nearest",
+     "Joseph Berlin"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Hebrew follow-up next to it",
+  "turns": [
+   {
+    "say": "ספר לי על בית ביאליק"
+   },
+   {
+    "say": "מי תכנן את הבניין שליד?",
+    "nearby": true,
+    "has": [
+     "nearest"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "follow-up when (Hebrew pronoun)",
+  "turns": [
+   {
+    "say": "beit hair"
+   },
+   {
+    "say": "מתי זה נבנה",
+    "entity": "Beit Ha'ir",
+    "has": [
+     "1925"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "follow-up year after misspelling",
+  "turns": [
+   {
+    "say": "cinema ester"
+   },
+   {
+    "say": "what year was it",
+    "entity": "Cinema Esther",
+    "has": [
+     "1939"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "street only is ambiguous",
+  "turns": [
+   {
+    "say": "the house on balfour",
+    "clarify": true
+   }
+  ]
+ },
+ {
+  "name": "clarify then pick by number",
+  "turns": [
+   {
+    "say": "who designed the one on balfour?",
+    "clarify": true
+   },
+   {
+    "say": "2",
+    "clarify": false
+   }
+  ]
+ },
+ {
+  "name": "too vague with no memory",
+  "turns": [
+   {
+    "say": "who designed it?",
+    "clarify": true
+   }
+  ]
+ },
+ {
+  "name": "trick: unattributed building",
+  "turns": [
+   {
+    "say": "who designed sheinkin 55",
+    "entity": "Sheinkin 55",
+    "has": [
+     "does not know"
+    ],
+    "not": [
+     "designed by"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "trick: unverified architect",
+  "turns": [
+   {
+    "say": "who was the architect of the greidinger house",
+    "has": [
+     "does not know"
+    ],
+    "not": [
+     "was designed by Unverified"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "trick: unknown reservoir",
+  "turns": [
+   {
+    "say": "who built the templer reservoir",
+    "has": [
+     "does not know"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "trick: attributed not confirmed",
+  "turns": [
+   {
+    "say": "who designed beit oplatka",
+    "has": [
+     "attributed to A. Tiner"
+    ],
+    "not": [
+     "was designed by A. Tiner"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "trick: building not in atlas",
+  "turns": [
+   {
+    "say": "who designed the azrieli towers",
+    "not": [
+     "was designed by"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "trick: unknown materials",
+  "turns": [
+   {
+    "say": "what is dizengoff square made of",
+    "not": [
+     "reinforced concrete frame with rendered masonry"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "address with number",
+  "turns": [
+   {
+    "say": "16 rothschild",
+    "entity": "Independence Hall"
+   }
+  ]
+ },
+ {
+  "name": "nickname house of jugs",
+  "turns": [
+   {
+    "say": "house of jugs story",
+    "entity": "Beit HaKadim (House of Jugs)"
+   }
+  ]
+ },
+ {
+  "name": "Beit/House swap",
+  "turns": [
+   {
+    "say": "who designed the Krol house",
+    "entity": "Beit Krol",
+    "has": [
+     "Cherner"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Hebrew why it matters",
+  "turns": [
+   {
+    "say": "למה בית ליבלינג חשוב",
+    "entity": "Liebling House"
+   }
+  ]
+ },
+ {
+  "name": "power station Hebrew",
+  "turns": [
+   {
+    "say": "מי תכנן את תחנת הכוח",
+    "entity": "The First Power Station",
+    "has": [
+     "Joseph Berlin"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Berlin the person: where did he study",
+  "turns": [
+   {
+    "say": "where did Berlin study",
+    "has": [
+     "Joseph Berlin studied at the Imperial Academy of Arts in St. Petersburg",
+     "Dov Hershkovitz",
+     "Benjamin Chaikin"
+    ],
+    "not": [
+     "Lotte Cohn"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Berlin the city: who studied there",
+  "turns": [
+   {
+    "say": "who studied in berlin",
+    "has": [
+     "Lotte Cohn"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "education misspelled + Hebrew",
+  "turns": [
+   {
+    "say": "איפה למד מגידוביץ",
+    "has": [
+     "Yehuda Magidovitch studied",
+     "Odessa",
+     "Yehoshua Tabachnik"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "education follow-up he",
+  "turns": [
+   {
+    "say": "who designed beit bialik"
+   },
+   {
+    "say": "where did he train?",
+    "has": [
+     "Joseph Minor",
+     "Moscow"
+    ]
+   }
+  ]
+ }
+]

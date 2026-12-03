@@ -168,6 +168,9 @@ function journeySentence(j: JourneyArchitect): string {
   return parts.join(', ').replace(/,([^,]*)$/, ', and$1');
 }
 
+/** "Unknown", "Unattributed", "Unverified — …": the record names no architect. */
+function noArchitect(name: unknown): boolean { return !name || /^(unknown|unattributed|unverified)/i.test(String(name)); }
+
 function cite(b: any): Citation { return { type: 'building', id: b.id, name: b.name }; }
 function citeArch(a: any): Citation { return { type: 'architect', id: null, name: a.name }; }
 function archFor(b: any) {
@@ -177,13 +180,42 @@ function storyFor(b: any) { return S.find((s) => s.buildingId === b.id) ?? null;
 
 /** A one-line human description of a building. */
 function buildingLine(b: any): string {
-  const by = b.architect && b.architect !== 'Unknown' ? ` by ${b.architect}` : '';
+  const by = noArchitect(b.architect) ? '' : / \(attributed\)$/.test(b.architect) ? `, attributed to ${String(b.architect).replace(/ \(attributed\)$/, '')}` : ` by ${b.architect}`;
   return `${b.name} is a ${b.year} ${b.style} building${by}, at ${b.address}.`;
 }
 /** A clear, short characterisation of an architect from their record. */
 function architectBrief(a: any): string {
   if (a.innovation && a.innovation !== 'Not yet documented') return firstN(a.innovation, 2);
   return [a.active, a.education, a.school].filter((x: string) => x && x !== 'Not yet documented').join('; ');
+}
+
+
+const STOP_LABEL: Record<string, string> = { birth: 'born there', study: 'studied there', practice: 'worked there', immigration: 'arrived there', return: 'returned there', emigration: 'left for there' };
+
+/** Where an architect studied (the record's own wording), then the other architects on the
+ *  journeys map who were born, studied or worked in the same cities. Simple and sourced. */
+function educationAnswer(architect: any): AtlasAnswer {
+  const j = journeyFor(architect.name);
+  const edu = architect.education && architect.education !== 'Not yet documented' ? architect.education : '';
+  const studyCities = j ? Array.from(new Set(j.stops.filter((x) => x.type === 'study').map((x) => x.city))) : [];
+  const born = j?.stops.find((x) => x.type === 'birth')?.city;
+  const lines: string[] = [];
+  if (edu) lines.push(`${architect.name} studied at the ${edu.replace(/,\s*/, ' in ')}.`);
+  else if (studyCities.length) lines.push(`${architect.name} studied in ${studyCities.join(' and ')}.`);
+  else lines.push(`The Atlas does not yet record where ${architect.name} studied.`);
+  if (born) lines.push(`Born in ${born}${j?.dates ? ` (${j.dates})` : ''}.`);
+  const myCities = j ? Array.from(new Set(j.stops.filter((x) => x.type !== 'immigration' && x.type !== 'return' && !/^tel aviv$/i.test(x.city)).map((x) => x.city))) : [];
+  const cited: Citation[] = [citeArch(architect)];
+  for (const city of myCities) {
+    const others = journeys
+      .filter((o) => surname(o.name) !== surname(architect.name))
+      .map((o) => ({ o, how: Array.from(new Set(o.stops.filter((x) => x.city.toLowerCase() === city.toLowerCase()).map((x) => STOP_LABEL[x.type]))) }))
+      .filter((x) => x.how.length);
+    if (!others.length) continue;
+    lines.push(`Also connected to ${city}: ${others.map(({ o, how }) => `${o.name}${o.dates ? ` (${o.dates})` : ''}, ${how.join(' and ')}`).join('; ')}.`);
+    for (const { o } of others) { const a = A.find((x) => surname(x.name) === surname(o.name)); if (a && !cited.some((c) => c.name === a.name)) cited.push(citeArch(a)); }
+  }
+  return { answer: lines.join('\n'), citations: cited, mapFocus: [] };
 }
 
 export function answerLocally(question: string): AtlasAnswer {
@@ -211,6 +243,12 @@ export function answerLocally(question: string): AtlasAnswer {
     const sur = surname(j.name);
     return nq.includes(j.name.toLowerCase()) || (sur.length > 3 && new RegExp(`\\b${sur}\\b`).test(nq));
   });
+
+  // ── where an architect studied / trained / was born, and who shares those places ──
+  // "where did Berlin study" is the person (a city cannot study); "who studied in Berlin"
+  // is the city, handled below.
+  const eduQ = /\bwhere\b.*\b(stud|train|qualif|educat|learn|school|born|grow|grew|come from|came from)|\b(education|training|trained|studied|qualified|schooling|background)\b(?!\s+(in|at)\b)/.test(nq);
+  if (architect && eduQ && !/\b(studied|trained|worked|born) (in|at)\b/.test(nq)) return educationAnswer(architect);
 
   // ── what an architect said (their recorded words) ─────────────────────────
   if (wantsSaid && architect) {
@@ -240,7 +278,7 @@ export function answerLocally(question: string): AtlasAnswer {
       : `${jPeople[0].name} (${journeySentence(jPeople[0])}) doesn't share a documented training city with another architect in the Atlas.`;
     return { answer, citations: [], mapFocus: [] };
   }
-  if (cityNamed && (wantsConnection || /\b(who|which architect|study|studied|train|from|educated)\b/.test(nq)) && !building) {
+  if (cityNamed && (wantsConnection || /\b(who|which architect|study|studied|train|from|educated)\b/.test(nq)) && (!building || new RegExp(`\\b(in|at) ${cityNamed.toLowerCase()}\\b`).test(nq))) {
     const there = whoTrainedIn(cityNamed);
     if (there.length) {
       return {
@@ -311,9 +349,12 @@ export function answerLocally(question: string): AtlasAnswer {
     if (arch) cites.push(citeArch(arch));
 
     if (wantsWho) {
-      const who = building.architect && building.architect !== 'Unknown'
-        ? `${building.name} was designed by ${building.architect}, completed in ${building.year}.`
-        : `The architect of ${building.name} (${building.year}) is not yet documented in the Atlas.`;
+      const attributed = / \(attributed\)$/.test(String(building.architect));
+      const who = noArchitect(building.architect)
+        ? `The Atlas does not know who designed ${building.name} (${building.year}): the record names no architect yet${/unverified/i.test(building.architect) ? ` (${building.architect})` : ''}.`
+        : attributed
+        ? `${building.name} (${building.year}) is attributed to ${String(building.architect).replace(/ \(attributed\)$/, '')} (an attribution, not yet confirmed).`
+        : `${building.name} was designed by ${building.architect}, completed in ${building.year}.`;
       const bio = arch ? ` ${firstN(architectBrief(arch), 1)}` : '';
       return { answer: `${who}${bio}`.trim(), citations: cites, mapFocus: [building.id] };
     }
