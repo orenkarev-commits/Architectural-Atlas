@@ -12,7 +12,7 @@ and a decision disagree, the decision holds (library README, "Precedence").
 | `facade-elevation` | Straightened façade photos; AI restorations in Google Flow (illustration only); depth map shows balconies and recesses. |
 | `3d-arch-model` | Real 3D from Handasa plans and elevations: `trace_fine` keeps wall thickness, curves, partitions and door swings. |
 | `photo-model`, `source-research` | Local vision models (below); Real-ESRGAN to read faint stamps and figures. |
-| `app-qa` | Debug and QA the app before shipping (standing rule). |
+| `shakedown` | Debug and QA the app before shipping (standing rule). |
 | ui-craft, motion, Expo skills, web-asset-generator, d3-viz | Design work on the app. |
 
 ## The architect and the year come first
@@ -73,5 +73,5 @@ and a decision disagree, the decision holds (library README, "Precedence").
   **Florence-2** (draft captions, objects and OCR with boxes; never names a type or material, never reads numbers as fact; no Hebrew),
   **Real-ESRGAN x4** (ENHANCED image to aim the eye; never evidence). Licences: Apache-2.0, Apache-2.0, MIT, BSD-3.
 - Every model output is a reading, labelled INFERRED / DRAFT / ENHANCED, and checked on the original before it is recorded.
-- **app-qa** runs (`bash .claude/skills/app-qa/scripts/qa.sh . [url]`) before every report, commit, OTA update or build. No HIGH ships.
+- **shakedown** runs (`bash .claude/skills/shakedown/scripts/qa.sh . [url]`) before every report, commit, OTA update or build. No HIGH ships.
 - Hebrew OCR: Florence-2 and Apple Vision cannot read it; Tesseract `heb` waits on Homebrew. Read Hebrew directly until then.
