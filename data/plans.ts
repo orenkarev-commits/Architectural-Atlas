@@ -36,6 +36,30 @@ const HANDASA = 'Tel Aviv Handasa engineering archive';
 const EXHIBITION = 'Tel Aviv "Modern Architecture" exhibition (photographed print)';
 
 export const plansFor: Partial<Record<number, Plan[]>> = {
+  // 41 Albrecht Aberle House: Steller's own sheets are not in the app. The Handasa folder 12290080 holds a 2005
+  // conservation documentation file with them (viewer only, per Oren). Shown here: Oren's photograph,
+  // perspective corrected (evidence of today's front), and an AI restoration of it (illustration only).
+  41: [
+    {
+      src: require('../assets/images/plans/Oswaldo-Aranha-8-01-east-front-photo-2026-straightened.jpg'),
+      kind: 'elevation',
+      // year 0: a photograph, not a drawing, so it must not show as the building's "Earliest drawing".
+      year: 0,
+      date: 'photographed 5/12/2026',
+      caption:
+        "The east front as it stands today, photographed on 5 December 2026 and perspective corrected. It is scaled from the window openings measured in the 2005 conservation survey (5.39 × 4.65 m), so it reads at about 1:100 on the wall plane. The balconies, the rounded balcony and the roof pergola stand forward of that plane and keep some parallax. A record of the restored house, not of the 1930s original.",
+      source: "Oren Karev's own photograph (all rights his); straightened with rectify.py, no AI",
+    },
+    {
+      src: require('../assets/images/plans/Oswaldo-Aranha-8-02-east-front-ai-restoration.jpg'),
+      kind: 'elevation',
+      year: 0,
+      date: 'made 5/12/2026',
+      caption:
+        "AI restoration (Google Flow), an illustration of how the front may have looked, not a record. Made from the photograph above and told to follow the 1930s photographs: it took off the planters, signs and tenant lettering and drew thin bar railings, a small-paned stair window and a low garden wall with white rail panels. It also invented things: the entrance door, the render and railing colours, the exact glazing pattern, and the towers behind. It left the modern sculpture in, and cannot show Steller's garage, which stood to the right, out of frame.",
+      source: "AI illustration, Google Labs Flow (Nano Banana 2.1), from Oren Karev's photograph",
+    },
+  ],
   18: [
     {
       src: require('../assets/images/plans/dizengoff-square-01-averbuch-sketch-1934.jpg'),
@@ -751,7 +775,7 @@ export const plansFor: Partial<Record<number, Plan[]>> = {
       year: 1933,
       date: '25/6/1933',
       caption:
-        "Floor plan from the June 1933 permit set — the fan-shaped footprint that earns the name Beit HaMenifa, 'the Fan House.' A later 1940 permit once muddied the dating; this 1933 set confirms the build.",
+        "The foundations plan (תכנית היסודות) from the June 1933 permit set: the fan-shaped footprint, its two corners turned in quarter circles, that earns the name Beit HaMenifa, 'the Fan House'. A later 1940 permit once muddied the dating; this 1933 set confirms the build.",
       source: HANDASA,
     },
     {
@@ -759,8 +783,91 @@ export const plansFor: Partial<Record<number, Plan[]>> = {
       kind: 'elevation',
       year: 1933,
       date: '25/6/1933',
-      caption: 'Front elevation from the same 1933 permit set — the street face of the Fan House.',
+      caption:
+        "The Mazeh Street elevation from permit 1045 in the 1933 set: two storeys over a rusticated base, with a roof room. The house was built three storeys high. The third storey is in permit 1103's sheets, stamped the same day, so read this sheet as the earlier, lower scheme, not the front as built. In elevation the two cylinders read as flat blocks.",
       source: HANDASA,
+    },
+    {
+      src: require('../assets/images/plans/Mazeh-38-04-section-1932.jpg'),
+      kind: 'section',
+      year: 1932,
+      date: '22/12/1932',
+      caption:
+        "The first section in the file, permit 1043, stamped 22 December 1932: the stair turning up beside two storeys of flats on strip footings. It's the lower scheme. Six months later the house went up a floor higher.",
+      source: HANDASA,
+    },
+    {
+      src: require('../assets/images/plans/Mazeh-38-05-plan-ground-1933.jpg'),
+      kind: 'plan',
+      year: 1933,
+      date: '25/6/1933',
+      caption:
+        'The ground floor (קומה א), permit 1043, signed and stamped 25 June 1933, with the walls coloured in red.',
+      source: HANDASA,
+    },
+    {
+      src: require('../assets/images/plans/Mazeh-38-06-plan-first-1933.jpg'),
+      kind: 'plan',
+      year: 1933,
+      date: '25/6/1933',
+      caption: 'The first floor (קומה ב), permit 1043, stamped 25 June 1933.',
+      source: HANDASA,
+    },
+    {
+      src: require('../assets/images/plans/Mazeh-38-07-plan-second-1933.jpg'),
+      kind: 'plan',
+      year: 1933,
+      date: '25/6/1933',
+      caption:
+        "The second floor (קומה ג), permit 1103, stamped 25 June 1933 at 1:100. This is the storey the earlier scheme didn't have. The title block names the owner as Eliyahu Brown.",
+      source: HANDASA,
+    },
+    {
+      src: require('../assets/images/plans/Mazeh-38-08-plan-roof-1933.jpg'),
+      kind: 'plan',
+      year: 1933,
+      date: '25/6/1933',
+      caption:
+        'The roof plan with the laundry room (תכנית חדר כביסה), permit 1103, 25 June 1933. The small room on the roof is the head of the stair tower.',
+      source: HANDASA,
+    },
+    {
+      src: require('../assets/images/plans/Mazeh-38-09-section-1933.jpg'),
+      kind: 'section',
+      year: 1933,
+      date: '25/6/1933',
+      caption:
+        "Section A–B, permit 1103, 25 June 1933: three storeys over a plinth, with the stair rising to the roof room. Floor-to-floor heights are pencilled at about 3.50 m and the roof room at 2.30 m. Those figures are read from a faint scan, so check them before modelling. The engineer's line carries a signature read as Zaki Chelouche [unclear].",
+      source: HANDASA,
+    },
+    {
+      src: require('../assets/images/plans/Mazeh-38-10-elevation-ahad-haam-1933.jpg'),
+      kind: 'elevation',
+      year: 1933,
+      date: '25/6/1933',
+      caption:
+        "The Ahad Ha'am Street elevation, permit 1103, 25 June 1933, at 1:100: three storeys, balconies stacked in a strict rhythm, and the tall slot of the stair window rising to the roof room. This is the right-angled front of the house, the counterpart of the curved one on Mazeh.",
+      source: HANDASA,
+    },
+    {
+      src: require('../assets/images/plans/Mazeh-38-11-historic-photo.jpg'),
+      kind: 'elevation',
+      // year 0: a photograph, not a drawing, so it must not show as the building's "Earliest drawing".
+      year: 0,
+      date: 'undated historic photograph',
+      caption:
+        "The Mazeh front in an undated black-and-white photograph, reproduced in the municipality's 2002 conservation form; the street is still unpaved. Strip windows of many small panes wrap both cylinders on all three floors, ground floor included. The curved parapets are solid, a wire fence stands on a low wall, and there's nothing on the roof. Photographer unknown.",
+      source: 'Historic photograph via the Tel Aviv Handasa archive, conservation form 31/01/2002 (file 00110490); photographer and date unknown',
+    },
+    {
+      src: require('../assets/images/plans/Mazeh-38-03-mazeh-front-ai-restoration.jpg'),
+      kind: 'elevation',
+      // year 0: an illustration, not a drawing, so it must not show as the building's "Earliest drawing".
+      year: 0,
+      date: 'made 5/12/2026',
+      caption:
+        "AI restoration (Google Flow), an illustration of how the front may have looked, not a record. It was made from Oren Karev's photograph of the Mazeh front, shown as the main picture, and told to follow an undated historic photograph from the municipal conservation file. It took away the roof awnings, the glazed penthouse at the corner, the parked car and most of the trees, and it kept three storeys, both cylinders and the low garden wall. It also invented things. The window frames and their colour are invented. Slatted shutters stay on the ground floor, where the historic photograph shows glazed strip windows. The left cylinder is drawn too large, the view was redrawn rather than measured, and the walls are all cream, though the conservation file records the front in three colours.",
+      source: "AI illustration, Google Labs Flow (Nano Banana 2.1), from Oren Karev's photograph",
     },
   ],
   53: [
@@ -851,6 +958,53 @@ export const plansFor: Partial<Record<number, Plan[]>> = {
       date: '31/7/1932',
       caption:
         "The 1932 permit sheet for 'the house of Mr. Israel Kimball' at the Mazeh–Melchett corner — floor plan, section and site plan (plan 1929, approved 31 July 1932).",
+      source: HANDASA,
+    },
+  ],
+  71: [
+    {
+      src: require('../assets/images/plans/Mazeh-49-01-elevation-1931.jpg'),
+      kind: 'elevation',
+      year: 1931,
+      date: '19/11/1931',
+      caption:
+        "The two elevations from the original permit, approved 19 November 1931 — a single flat-roofed storey with horizontal windows and an outside stair, for Shaul and Hana Fried on plot 6 of Lev Tel Aviv. Signed as author of the plans by the engineer Alexander Olitzky (Handasa 00060990, Gush 6936/101, permit 1004, plan 1057).",
+      source: HANDASA,
+    },
+    {
+      src: require('../assets/images/plans/Mazeh-49-02-plan-1931.jpg'),
+      kind: 'plan',
+      year: 1931,
+      date: '19/11/1931',
+      caption:
+        'The floor plan from the same permit set: four rooms, a kitchen and a bathroom on one floor, with the outline of the house set on its corner plot below. Approved 19 November 1931.',
+      source: HANDASA,
+    },
+    {
+      src: require('../assets/images/plans/Mazeh-49-03-elevation-1933-feb.jpg'),
+      kind: 'elevation',
+      year: 1933,
+      date: '22/2/1933',
+      caption:
+        "Fifteen months on, the house doubles: Olitzky's elevation for permit 326 (22 February 1933) sets a second storey of four rooms on the first, its horizontal windows running past a vertical stair window. Signed by Shaul and Hana Fried as owners.",
+      source: HANDASA,
+    },
+    {
+      src: require('../assets/images/plans/Mazeh-49-04-elevation-1933-jun.jpg'),
+      kind: 'elevation',
+      year: 1933,
+      date: '16/6/1933',
+      caption:
+        'Permit 1041 (June 1933) adds the third storey: the elevation now reads as a small apartment house, three floors of windows either side of the stair. Engineer A. Olitzky.',
+      source: HANDASA,
+    },
+    {
+      src: require('../assets/images/plans/Mazeh-49-05-elevation-1935.jpg'),
+      kind: 'elevation',
+      year: 1935,
+      date: '1/3/1935',
+      caption:
+        "The finished block as drawn for permit 285, stamped 1 March 1935: cantilevered balconies banded across each floor and curving round the corner, the stair marked by a full-height strip window. Title: “House of Mr Shaul and Mrs Hana Fried, Mazeh corner Yehuda Halevi, Lev Tel Aviv B, plot 6”; engineer A. Olitzky.",
       source: HANDASA,
     },
   ],

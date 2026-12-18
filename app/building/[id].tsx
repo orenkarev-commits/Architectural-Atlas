@@ -382,7 +382,7 @@ export default function BuildingDetail() {
         source={activePlan?.src ?? null}
         caption={
           activePlan
-            ? `${PLAN_KIND_LABEL[activePlan.kind]} · ${activePlan.year} — ${activePlan.caption}`
+            ? `${PLAN_KIND_LABEL[activePlan.kind]}${activePlan.year ? ` · ${activePlan.year}` : activePlan.date ? ` · ${activePlan.date}` : ''} — ${activePlan.caption}`
             : undefined
         }
         onClose={() => setActivePlan(null)}

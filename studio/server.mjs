@@ -143,7 +143,7 @@ async function handleApprove(body) {
   const id = Number(body.buildingId);
   if (!Number.isInteger(id) || id <= 0) throw fail(400, 'Pick a building first.');
   const building = listBuildings().find((b) => b.id === id);
-  if (!building) throw fail(400, `No building with id ${id} in data/buildings.ts.`);
+  if (!building) throw fail(400, `No building with id ${id} in data/buildings/.`);
   const edited = decodeImage('edited image', body.edited, body.editedMime).buffer;
   const atlasFile =
     typeof body.originalAtlasFile === 'string' && isPlainFileName(body.originalAtlasFile) ? body.originalAtlasFile : null;
@@ -167,7 +167,7 @@ async function handleApprove(body) {
 
 function buildingFor(id) {
   const building = listBuildings().find((b) => b.id === Number(id));
-  if (!building) throw fail(400, `No building with id ${id} in data/buildings.ts.`);
+  if (!building) throw fail(400, `No building with id ${id} in data/buildings/.`);
   return building;
 }
 

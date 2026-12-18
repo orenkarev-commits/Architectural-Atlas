@@ -33,7 +33,7 @@ const photos: Partial<Record<number, ImageSourcePropType>> = {
   37: require('../assets/images/buildings/37-Beit-Tzemach-Shkanovsky.jpeg'),
   38: require('../assets/images/buildings/38-beit-lifshitz.jpeg'),
   40: require('../assets/images/buildings/40-Roland-Neef-House.jpeg'),
-  41: require('../assets/images/buildings/41-Albrecht-Aberle-House.jpeg'),
+  41: require('../assets/images/buildings/41-Albrecht-Aberle-House.jpg'),
   42: require('../assets/images/buildings/42-Eugine-Steller-House.jpeg'),
   2: require('../assets/images/buildings/2-engel-house.jpg'),
   3: require('../assets/images/buildings/3-pagoda-house.jpg'),

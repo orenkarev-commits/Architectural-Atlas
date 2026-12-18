@@ -1,0 +1,137 @@
+{
+  "building": {
+    "id": 41,
+    "name": "Albrecht Aberle House",
+    "address": "Oswaldo Aranha 8 (Sarona)",
+    "face": "east elevation"
+  },
+  "photo": {
+    "file": "photo-original.jpg",
+    "intake_copy": "intake/2026-12-05-albrecht-aberle-facade/photo-original.jpg (sha1 9aa228fc2c066684a6b3a8c2d04d21c69dc9355b, untouched)",
+    "source": "own",
+    "author": "Oren Karev",
+    "date": "on or before 2026-12-05 (no EXIF date in the file)",
+    "licence": "all rights Oren Karev's (his standing statement: 'its mine, assume always that its mine')",
+    "url": ""
+  },
+  "type": "residential",
+  "type_evidence": "Steller's ground-floor plan (2005 documentation file p. 35): Wohnzimmer, Esszimmer, Küche, Wintergarten, Garage, Terrasse. So prompt 2.",
+  "sources_read": [
+    {
+      "what": "Handasa folder 12290080 (7100/5), undated 'תיק תיעוד', doc 14437662.pdf, 128 pp, conservation documentation 2005",
+      "how": "read in the Handasa viewer only; Oren's decision 2026-12-05: 'Viewer only', do not download. Cited to Handasa file 12290080, doc 14437662.pdf, by PDF page number.",
+      "used": [
+        "p.2 contents and attribution to Fritz Steller",
+        "pp.5-6 photos 1939 and 2001",
+        "p.29 architect page",
+        "p.32 Steller's perspective 'Wohnhaus Konsul ABERLE - Schaubild'",
+        "p.33 east façade 1930s photos",
+        "p.35 ground-floor plan",
+        "p.67 sheet 64 east elevation existing 1:100",
+        "p.78 sheet 74 east elevation original state 1:100"
+      ],
+      "citation": "Tel Aviv Handasa engineering archive, file 12290080 (Oswaldo Aranha 8, gush/helka 7100/5), undated 'תיק תיעוד' = conservation documentation, 2005, doc 14437662.pdf"
+    },
+    {
+      "what": "Google Street View, Oct 2011 car captures at Zvi Strahilevitz/Oswaldo Aranha and 13 Oswaldo Aranha; Oct 2019 user photosphere at Piazza Rustico",
+      "how": "look only, nothing captured"
+    }
+  ],
+  "straight": {
+    "file": "straight.jpg",
+    "grid": "straight.grid.jpg (1 m grid; x=0 at the left jamb of the left windows, y=0 at the lower sills = +0.82)",
+    "method": "rectify.py",
+    "quad": [
+      535,
+      457,
+      894,
+      434,
+      898,
+      806,
+      520,
+      789
+    ],
+    "quad_reading": "outer corners of the four façade window openings (inner edge of the white surrounds), read off an 8x pixel ruler (grid.py needs PyMuPDF, missing; an equivalent PIL ruler was used, work/ruler.png)",
+    "size_m": [
+      5.39,
+      4.65
+    ],
+    "size_source": "sheet 74 (original state) and sheet 64 (existing 2005), east elevation 1:100: openings 199 + 141 + 199 cm; sills/heads +0.82/+2.11 and +4.18/+5.47",
+    "ppm": 100,
+    "crop": "work/straight-full.jpg cropped by (100,180) px; in straight.jpg the quad's bottom-left is at (600,985)",
+    "checks": [
+      "roof parapet reads +7.67 m against +7.65 (sheet 74) / +7.67 (sheet 64)",
+      "rounded-balcony soffit reads about +2.12 m",
+      "left wall face reads 0.75 m left of the first opening against 0.57 m on the drawing: about 0.2 m residual or an assumption about the opening edge"
+    ],
+    "parallax": "balconies, rounded balcony, roof pergola, garden walls and the towers are off the wall plane and are not to scale",
+    "assumption": "the restored openings are the 2005-measured ones (not re-measured on site)"
+  },
+  "restored": [
+    {
+      "file": "restored-1.jpg",
+      "tool": "Google Labs Flow, Nano Banana 2.1, image edit",
+      "date": "2026-12-05",
+      "prompt": 2,
+      "input": "straight.jpg (1839x1240)",
+      "added_lines": "keep-list + follow-the-1930s-photographs line (no image reference: archive download not approved)",
+      "evidence_refs": [],
+      "view_drift_px": [
+        32,
+        -59
+      ],
+      "changed_px_pct": 52,
+      "verdict": "rejected: output is 4:3 (1200x896), so Flow reframed; towers redrawn; planters kept",
+      "evidence_note": "No second reference image: the archive file is viewer-only (Oren, 2026-12-05) and there is no saved copy. Sourced details (railings, stair-window grid, garden wall) were given as text only, from pp. 5-6 and 33 of file 12290080."
+    },
+    {
+      "file": "restored-2.jpg",
+      "tool": "Google Labs Flow, Nano Banana 2.1, image edit",
+      "date": "2026-12-05",
+      "prompt": 2,
+      "input": "work/straight-4x3.jpg (straight.jpg cropped to 4:3, x 60-1713)",
+      "added_lines": "'Keep the exact framing, scale and edges of this image, and keep the glass towers behind unchanged.' + keep-list + follow line naming bar railings without planters, a small-paned stair window, and a low garden wall with white rail panels",
+      "evidence_refs": [],
+      "view_drift_px": [
+        2,
+        -1
+      ],
+      "changed_px_pct": 51,
+      "compare": "compare-2.jpg",
+      "verdict": "chosen",
+      "evidence_note": "No second reference image: the archive file is viewer-only (Oren, 2026-12-05) and there is no saved copy. Sourced details (railings, stair-window grid, garden wall) were given as text only, from pp. 5-6 and 33 of file 12290080."
+    }
+  ],
+  "prompt_used": "Restore the building to show how its facade originally looked. Clean up modern clutter, signs, and utility elements. Present a image capturing the facade, dont change the view at all, period correct railings, and original entrance design on a bright day.\n\nKeep the exact framing, scale and edges of this image, and keep the glass towers behind unchanged. Keep: two storeys plus the open roof terrace with its concrete pergola frame (no extra floor, no pitched roof), the stacked corner balconies on the left, the rounded balcony over the entrance, the tall stair window on the right, the four windows with timber shutters, the garden wall line and gate, and the paving. Follow the 1930s photographs: thin vertical-bar metal railings on all balconies with no planter boxes or climbing plants, the tall stair window as a fine grid of small panes, and a low garden wall with white rail panels between piers.",
+  "changes": [
+    "planter boxes, climbing and trailing plants on all balconies and the roof terrace removed (illustrative)",
+    "balcony railings redrawn as thin cream-coloured vertical-bar railings with a flat top rail, on the left balconies, the roof-level balcony and the rounded balcony; a thin rail added along the roof terrace (illustrative)",
+    "solid rendered garden walls replaced by low piers with white rail panels; the dark bar gate replaced by a white rail gate (illustrative)",
+    "'WIZ' lettering, notice board and small plaque removed; the two lamps on the right return removed (illustrative)",
+    "entrance: the dark opening drawn with a pale panelled door (invented)",
+    "tall stair window redrawn as a white-framed grid of small panes (illustrative; pane count invented)",
+    "render colour warmed to sand/beige, texture coarser (invented)",
+    "glass towers behind redrawn (reflections and mullions changed): background is illustration only",
+    "bright midday light; shadows changed",
+    "kept: two storeys and pergola frame, roof room, stacked left balconies, rounded balcony, four shuttered windows, two globe lamps, the modern rust-coloured sculpture, paving, framing"
+  ],
+  "conflicts_with_sources": [
+    "Entrance door: not documented. The 2005 survey marks the door then in place as 'not original', and the AI's panelled door has no source.",
+    "Colours: render, shutter and railing colours are unknown (1930s photos are black and white). The sand render and cream railings are invented.",
+    "Stair window: the 1930s photos and sheet 74 show a fine grid in a full-height slot. The AI's pane count and frame width don't follow a measured source.",
+    "Railing design: the sources show light vertical bars. The AI's flat timber-like top rail and its bar spacing are not documented.",
+    "Globe wall lamps and the sculpture are not in any 1930s photo or on sheet 74, but the restore kept them (modern items left in).",
+    "Garden wall: the sources show piers with rail panels. The AI's pier spacing and the panel and gate design are invented.",
+    "Out of frame: Steller's garage (sheet 74, 2.53 m, roller door) to the right of the stair tower cannot appear."
+  ],
+  "label": "illustration",
+  "atlas": {
+    "data/plans.ts": "plansFor[41]: straightened photo (evidence, 'perspective corrected') + AI restoration (illustration caption)",
+    "assets": [
+      "assets/images/plans/Oswaldo-Aranha-8-01-east-front-photo-2026-straightened.jpg",
+      "assets/images/plans/Oswaldo-Aranha-8-02-east-front-ai-restoration.jpg"
+    ],
+    "data/buildings.ts": "id 41 materials and timeline corrected (1939 photos; third floor added by 2001, still there Oct 2011, since removed; the 2003-2014 removal claim withdrawn)",
+    "data/architects.ts": "Fritz Steller: Lemgo study dated 1929-1933 (2005 survey)"
+  }
+}

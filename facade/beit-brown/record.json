@@ -1,0 +1,129 @@
+{
+  "building": {
+    "id": 16,
+    "name": "Beit Brown (Beit HaMenifa, the Fan House)",
+    "address": "38 Mazeh / 49 Ahad Ha'am",
+    "face": "Mazeh Street front, seen obliquely from the left (the Ahad Ha'am corner at the right edge)"
+  },
+  "photo": {
+    "file": "photo-original.jpg",
+    "intake_copy": "intake/2026-12-05-beit-brown-facade/photo-original.jpg (sha1 aaeb8bd3216aff328f229438515019b186382860, untouched; byte-identical to assets/images/buildings/16-beit-brown.jpg, the Atlas hero)",
+    "source": "own",
+    "author": "Oren Karev",
+    "date": "unknown (no EXIF in the file)",
+    "licence": "all rights Oren Karev's",
+    "url": "",
+    "edited": "A sky edit: the top 145 px (rows 0-144) are a flat, filled blue with a hard edge at row 144. Treat that strip as non-evidence. Oren: 'its mine, assume always that its mine'.",
+    "flow_input": "work/flow-input-beit-brown.jpg = photo-original.jpg cropped to rows 145-1274 (edited strip removed), nothing else changed"
+  },
+  "type": "residential",
+  "type_evidence": "1933 permit plans (permits 1043/1103) show flats: rooms, kitchen, bath; no shopfront. The historic photo shows no shops. The 1994 change of use to offices (2002 conservation form) did not make it a shop front. Prompt 2.",
+  "sources_read": [
+    {
+      "what": "Handasa file 00110490 (Mazeh 38 / Ahad Ha'am 49, gush/helka 7453/7): all 216 document rows listed; 33 drawings, calculations and photos logged in work/handasa-00110490-drawings.tsv",
+      "how": "list read in the Handasa site; on Oren's decision 2026-12-05 ('1933 set + photos only') the 1932-1935 signed permit plans, the 15 historic conservation plans (incl. 6 undated 1/1/1900), the 2 stability calcs and the 2002/2006 conservation forms were fetched server-side to the session scratchpad for reading only. The 1940 (423), 1987, 1990 (4-115, 4-147) and 1994 (7-940745) sheets were NOT read.",
+      "used": [
+        "permit 1043, 22/12/1932, section: two storeys",
+        "permit 1045, 25/6/1933, Mazeh street elevation (חזית רחוב מזא\"ה) and foundations plan (תכנית היסודות): two storeys, rusticated base, roof room. These are the two sheets already in the Atlas.",
+        "permit 1103, 25/6/1933, section א-ב, Ahad Ha'am elevation and 3rd-floor plan (קומה ג): three storeys plus stair-tower roof room; scale 1:100 per title block. Title block: owner אליהו בראון; 'author of the plans' signature read as זכי שלוש [unclear; candidates: Zaki Chelouche]",
+        "conservation form 'מבנה לשימור' 31/01/2002 (and 27/08/2006): architect 'שלוש', year 1933, International Style, conservation grade א, plan 2650ב; description of the two fronts; renovated 1994 to offices; undated B&W historic photograph of the Mazeh front"
+      ],
+      "citation": "Tel Aviv Handasa engineering archive, file 00110490"
+    },
+    {
+      "what": "Google Street View: Mazeh 35 opposite, dates Jul 2022 / Feb 2019 / Mar 2015 / Oct 2011, each switched by clicking the date button by element ref (2026-12-05, Oren's permission via the parent session); also Mazeh 33 (Jul 2022) and Ahad Ha'am 49 (Jan 2018). Google Maps 3D opened, roof not resolved.",
+      "how": "look only, nothing captured; notes in work/site-notes.md"
+    }
+  ],
+  "straight": {
+    "file": null,
+    "method": "ai-prompt-1",
+    "why_not_rectify": "Verticals in the photo are already parallel (checked on the left bay edge and the central-block corners on a 3x fine ruler, work/fine-*.png). The view is diagonal on a stepped plan: the wall faces in view run at about 90 degrees to each other (balcony front slopes down to the right, the central block's band rises to the right), plus two cylindrical bays, and the ground floor is behind trees. No single façade plane with four readable corners, so a rectify.py quad would correct one face and skew the other. Oren chose 2026-12-05: 'AI, not measured'.",
+    "label": "straightened by AI: geometry not measured",
+    "quad": null,
+    "size_m": null,
+    "scale": "scale unknown for the photo. Archive dimensions exist (1103 section at 1:100: storey about 3.50, roof room 2.30 [faint pencil, unverified]; 1045 foundations plan widths e.g. 9.25, 11.50, 4.56) but no measured plane ties them to the photo.",
+    "parallax": "n/a (no rectification). Note for any later attempt: the curved bays and balconies are off any single plane."
+  },
+  "restored": [
+    {
+      "file": "restored-1.png",
+      "download": "work/flow-download-1.jpg (Flow 1K 'Original size', 1200x896)",
+      "tool": "Google Labs Flow, Nano Banana 2.1, image edit",
+      "project": "https://flow.google.com/project/32d84c0a-ec06-4e47-868c-92ff79b6dae5",
+      "date": "2026-12-05",
+      "prompt": "1 + 2 (verbatim, one request, blank line between) + keep-list line + evidence line",
+      "prompt_text_additions": [
+        "Keep the three storeys on a low plinth, the two cylindrical bays with their curved floor bands and tall curved parapets, the strip windows of the left bay, the cantilevered balconies, and the low garden wall and fence with the raised garden behind it.",
+        "Use the attached historic photograph as the reference for the original design."
+      ],
+      "evidence_refs": [
+        "work/evidence-historic-photo-2002file.png (B&W photo cropped from the Handasa 2002 conservation form; undated, photographer unknown; rights unverified, Oren approved its use as a Flow reference 2026-12-05)"
+      ],
+      "view_drift_px": [
+        37,
+        -26
+      ],
+      "compare": "compare-1.jpg (47% changed)",
+      "verdict": "rejected: invents pipe railings on the roof parapets and on the solid balcony fronts"
+    },
+    {
+      "file": "restored-2.png",
+      "download": "work/flow-download-2.jpg (1248x848)",
+      "tool": "Google Labs Flow, Nano Banana 2.1, image edit, run on the original version (not on run 1)",
+      "date": "2026-12-05",
+      "prompt": "as run 1, plus one line before the evidence line",
+      "prompt_text_additions": [
+        "The roof parapets and the balcony fronts are solid rendered walls with no railings on top, as in the historic photograph."
+      ],
+      "evidence_refs": [
+        "work/evidence-historic-photo-2002file.png"
+      ],
+      "view_drift_px": [
+        -3,
+        -43
+      ],
+      "compare": "compare-2.jpg (50% changed)",
+      "verdict": "chosen for the Atlas as an illustration"
+    }
+  ],
+  "compare_note": "compare.py labels its left panel 'straightened photo (evidence)'; here that panel is the unstraightened Flow input (no measured straight.jpg exists). View drift is expected because prompt 1 asked Flow to change the perspective.",
+  "changes": [
+    "run 2: rooftop sail awnings removed (illustrative)",
+    "run 2: glazed penthouse and its awnings at the right edge removed (illustrative)",
+    "run 2: trees in front mostly removed; the bougainvillea kept, smaller (illustrative)",
+    "run 2: parked car removed (illustrative)",
+    "run 2: windows redrawn as dark-framed multi-pane strips on the upper floors of the left bay (illustrative; frame colour invented, the historic photo is B&W)",
+    "run 2: the right bay's three-part upper window redrawn as a single smaller window (invented)",
+    "run 2: view reframed closer and more frontal; the left bay drawn larger relative to the rest (geometry changed, not measured)",
+    "run 2: fence redrawn as uniform mesh panels on a low wall (illustrative)",
+    "run 2: render made a uniform cream, newly clean (illustrative)",
+    "run 1 (rejected): roof-edge pipe railings added, railings on top of solid balcony fronts, dark timber windows on every floor, the glazed penthouse kept"
+  ],
+  "conflicts_with_sources": [
+    "Ground floor: run 2 draws louvred/slatted shutters across the ground-floor windows of the left bay. The historic photograph shows glazed multi-pane strip windows wrapping the cylinders at ground level. The source wins.",
+    "Colour: the 2002 conservation form reports polychromy in three colours stressing the horizontals; run 2 is all cream. The colours themselves are not documented, so nothing was asked for; the illustration should not be read as the original colour.",
+    "Run 1 only: railings on the roof parapets, which the historic photograph shows as solid curved walls.",
+    "The 1045 Mazeh elevation in the Atlas shows two storeys; the building and the 1103 sheets have three. Not a Flow conflict, but the Atlas caption is corrected so the sheet is not read as the as-built front."
+  ],
+  "atlas": {
+    "illustration": "assets/images/plans/Mazeh-38-03-mazeh-front-ai-restoration.jpg (from restored-2.png), plansFor[16], year 0",
+    "evidence": "hero photo assets/images/buildings/16-beit-brown.jpg (already Oren's photo, unchanged)",
+    "archive_added": [
+      "Mazeh-38-04-section-1932",
+      "Mazeh-38-05-plan-ground-1933",
+      "Mazeh-38-06-plan-first-1933",
+      "Mazeh-38-07-plan-second-1933",
+      "Mazeh-38-08-plan-roof-1933",
+      "Mazeh-38-09-section-1933",
+      "Mazeh-38-10-elevation-ahad-haam-1933",
+      "Mazeh-38-11-historic-photo"
+    ]
+  },
+  "label": "illustration",
+  "street_view_dating": [
+    "ground-floor slatted shutters: between Mar 2015 and Feb 2019 (glazed strips in Oct 2011 and Mar 2015)",
+    "repaint from sand/ochre to cream: between Mar 2015 and Feb 2019",
+    "roof sail awnings: after Feb 2019"
+  ]
+}
