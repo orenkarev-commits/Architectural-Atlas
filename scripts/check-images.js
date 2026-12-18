@@ -9,13 +9,13 @@ const fs = require('fs');
 const path = require('path');
 const DIR = path.join(__dirname, '..', 'assets', 'images', 'buildings');
 const PHOTOS = path.join(__dirname, '..', 'data', 'photos.ts');
-const BUILDINGS = path.join(__dirname, '..', 'data', 'buildings.ts');
+const BUILDINGS = path.join(__dirname, '..', 'data', 'buildings'); // one file per building
 
 const wired = new Set(
   [...fs.readFileSync(PHOTOS, 'utf8').matchAll(/^\s*(\d+):\s*require\(/gm)].map((m) => +m[1])
 );
 const realIds = new Set(
-  [...fs.readFileSync(BUILDINGS, 'utf8').matchAll(/^\s{4}id:\s*(\d+),/gm)].map((m) => +m[1])
+  fs.readdirSync(BUILDINGS).filter((f) => /^\d+\.ts$/.test(f)).map((f) => +f.slice(0, -3))
 );
 
 const unwired = [];

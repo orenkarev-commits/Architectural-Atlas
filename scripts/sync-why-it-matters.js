@@ -4,7 +4,7 @@
  *
  * The vault is the editable source for this field. Each vault building note has
  * a `## Why it matters` section and an `id:` in its frontmatter; this copies that
- * text into the matching building's `innovation` field in data/buildings.ts.
+ * text into the matching building's `innovation` field in data/buildings/<id>.ts.
  *
  * Usage:
  *   node scripts/sync-why-it-matters.js          # dry run — shows what would change
@@ -16,7 +16,7 @@ const fs = require('fs');
 const path = require('path');
 
 const VAULT = '/Users/orenkarev/Desktop/Obsidian /Architectural Atlas/Buildings';
-const APP = path.join(__dirname, '..', 'data', 'buildings.ts');
+const APP_DIR = path.join(__dirname, '..', 'data', 'buildings'); // one file per building
 const apply = process.argv.includes('--apply');
 
 // The app's `innovation` field is PLAIN TEXT. The vault "Why it matters" may use
@@ -48,19 +48,25 @@ for (const file of fs.readdirSync(VAULT)) {
   if (why) vaultWhy[id] = why;
 }
 
-// 2. Read the app, split into entries, replace innovation for each matched id
-let app = fs.readFileSync(APP, 'utf8');
+// 2. Read each building file, replace whyItMatters for each matched id
 const changes = [];
-app = app.replace(
-  /(\n    id:\s*(\d+),[\s\S]*?\n    whyItMatters:\s*)"([^"]*)"/g,
-  (whole, head, idStr, current) => {
-    const id = +idStr;
-    const next = vaultWhy[id];
-    if (next === undefined || next === current) return whole;
-    changes.push({ id, from: current, to: next });
-    return head + JSON.stringify(next);
-  }
-);
+const edited = {};
+for (const f of fs.readdirSync(APP_DIR)) {
+  if (!/^\d+\.ts$/.test(f)) continue;
+  const file = path.join(APP_DIR, f);
+  const src = fs.readFileSync(file, 'utf8');
+  const out = src.replace(
+    /(\n  id:\s*(\d+),[\s\S]*?\n  whyItMatters:\s*)"([^"]*)"/g,
+    (whole, head, idStr, current) => {
+      const id = +idStr;
+      const next = vaultWhy[id];
+      if (next === undefined || next === current) return whole;
+      changes.push({ id, from: current, to: next });
+      return head + JSON.stringify(next);
+    }
+  );
+  if (out !== src) edited[file] = out;
+}
 
 if (!changes.length) {
   console.log('No differences — app already matches the vault "Why it matters".');
@@ -75,8 +81,8 @@ for (const c of changes) {
 }
 
 if (apply) {
-  fs.writeFileSync(APP, app);
-  console.log(`✓ Applied ${changes.length} change(s) to data/buildings.ts. Now run: npx tsc --noEmit`);
+  for (const [file, text] of Object.entries(edited)) fs.writeFileSync(file, text);
+  console.log(`✓ Applied ${changes.length} change(s) to data/buildings/<id>.ts. Now run: npx tsc --noEmit`);
 } else {
   console.log('Dry run. Re-run with --apply to write these changes.');
 }

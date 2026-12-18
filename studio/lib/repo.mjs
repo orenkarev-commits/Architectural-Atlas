@@ -178,7 +178,7 @@ export function relToRepo(p) {
 
 /**
  * Buildings as the Atlas defines them (id, name, address), read from
- * data/buildings.ts so the desktop tool always matches the app. Pure.
+ * data/buildings/<id>.ts so the desktop tool always matches the app. Pure.
  */
 export function parseBuildings(source) {
   const str = `(?:'((?:[^'\\\\]|\\\\.)*)'|"((?:[^"\\\\]|\\\\.)*)")`;
@@ -191,9 +191,16 @@ export function parseBuildings(source) {
   return out;
 }
 
+/** All per-building files (data/buildings/<id>.ts), concatenated in the app's order. */
+function readBuildingSources() {
+  const dir = resolve(REPO_ROOT, 'data/buildings');
+  const order = JSON.parse(readFileSync(resolve(dir, 'order.json'), 'utf8'));
+  return order.map((f) => readFileSync(resolve(dir, `${f}.ts`), 'utf8')).join('\n');
+}
+
 /** Every building with the photo file the Atlas currently shows for it (or null). */
 export function listBuildings() {
-  const buildings = parseBuildings(readFileSync(resolve(REPO_ROOT, 'data/buildings.ts'), 'utf8'));
+  const buildings = parseBuildings(readBuildingSources());
   const photos = readFileSync(paths.photosTs, 'utf8');
   return buildings.map((b) => {
     const file = photoEntryFor(photos, b.id);

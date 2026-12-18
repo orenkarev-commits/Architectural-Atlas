@@ -7,7 +7,10 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "prebuild": "expo prebuild",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test 'test/*.test.mjs' 'studio/test/*.test.mjs' && bash .claude/skills/atlas-chat/scripts/run-tests.sh .",
+    "q": "node scripts/q.mjs",
+    "data-index": "node scripts/data-index.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/comfortaa": "^0.4.2",

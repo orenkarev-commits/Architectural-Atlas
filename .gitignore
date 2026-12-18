@@ -10,3 +10,4 @@ android/
 dist-preview/
 undefined
 .qa/
+.qa-push.log
