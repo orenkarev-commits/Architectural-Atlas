@@ -25,6 +25,21 @@ export const fieldGuides: Partial<Record<number, FieldGuide[]>> = {
       ],
     },
   ],
+  73: [
+    {
+      on: 'photo',
+      ratio: 1152 / 1536,
+      caption: 'Reading the front of HaHashmonaim 72 from the street photograph (visible fabric only — no archive drawing yet)',
+      pins: [
+        { x: 50, y: 30, term: 'Glazed stairwell', note: 'A tall, narrow strip of glazing lighting the stair the full height of the front — a thermometer window, the signature move of the White City stairwell façade.' },
+        { x: 50, y: 48, term: 'Rounded surrounds', note: 'The glazed strip is crossed by stacked, projecting rounded bands — a streamlined, nautical reading of the stairwell mullions. Read as plastered concrete; construction unconfirmed.' },
+        { x: 50, y: 69, term: 'Streamlined canopy', note: 'A curved cantilevered canopy over the entrance, carrying the rounded language of the stairwell down to the door.' },
+        { x: 50, y: 82, term: 'Raised entrance', note: 'The door sits a short flight of steps up, above a semi-basement, behind a low garden wall and hedge.' },
+        { x: 16, y: 44, term: 'Window bands & shutters', note: 'Long horizontal windows with external metal roller shutters (trisim), set in raised plaster surrounds.' },
+        { x: 72, y: 12, term: 'Flat roof & roof garden', note: 'A flat roof carrying a planted roof terrace — the top of the volume reads as an outdoor room.' },
+      ],
+    },
+  ],
 };
 
 export function fieldGuideFor(id: number): FieldGuide[] {
