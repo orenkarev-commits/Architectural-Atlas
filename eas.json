@@ -12,7 +12,9 @@
     "simulator": {
       "developmentClient": true,
       "distribution": "internal",
-      "ios": { "simulator": true }
+      "ios": {
+        "simulator": true
+      }
     },
     "preview": {
       "distribution": "internal",
@@ -22,7 +24,7 @@
       "extends": "preview",
       "distribution": "store",
       "autoIncrement": true,
-      "channel": "v2"
+      "channel": "preview"
     },
     "production": {
       "autoIncrement": true,
