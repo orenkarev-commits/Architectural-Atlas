@@ -79,6 +79,7 @@ import s072 from './c75'; // c75
 import s073 from './c76'; // c76
 import s074 from './c77'; // c77
 import s075 from './c78'; // c78
+import s076 from './c79'; // c79
 
 export const stories: Story[] = [
   s000,
@@ -157,4 +158,5 @@ export const stories: Story[] = [
   s073,
   s074,
   s075,
+  s076,
 ];

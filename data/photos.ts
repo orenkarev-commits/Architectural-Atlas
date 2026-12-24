@@ -93,6 +93,9 @@ const photos: Partial<Record<number, ImageSourcePropType>> = {
   // papers (Zionist Archive), annotated in his hand in German — via the municipal
   // conservation documentation file (Shifman/RixArc, 2021).
   70: require('../assets/images/buildings/70-beit-alfes.jpg'),
+  // Not a photograph: the measured 2009 municipal conservation-survey elevation
+  // (west front, to Herzl St). Shown as the building's representative image; see photoNotes.
+  74: require('../assets/images/buildings/74-Beit-Yosef-Eliyahu-Shlush.jpg'),
 };
 
 /** Real photograph for this building if one exists, otherwise the placeholder. */
@@ -114,4 +117,5 @@ export function isPlaceholder(id: number): boolean {
  */
 export const photoNotes: Partial<Record<number, string>> = {
   47: 'AI restoration · an illustration, not a record',
+  74: 'Measured conservation-survey elevation (2009) · a drawing, not a photograph',
 };

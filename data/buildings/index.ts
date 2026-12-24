@@ -79,6 +79,7 @@ import b066 from './69'; // 69
 import b067 from './70'; // 70
 import b068 from './71'; // 71
 import b069 from './73'; // 73
+import b070 from './74'; // 74
 
 const entries: Building[] = [
   b000,
@@ -151,6 +152,7 @@ const entries: Building[] = [
   b067,
   b068,
   b069,
+  b070,
 ];
 
 /** Each building gets its real photograph if one has been added to `photos.ts`. */

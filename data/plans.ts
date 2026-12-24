@@ -34,8 +34,60 @@ export interface Plan {
 
 const HANDASA = 'Tel Aviv Handasa engineering archive';
 const EXHIBITION = 'Tel Aviv "Modern Architecture" exhibition (photographed print)';
+const CONSERVATION = 'Tel Aviv municipal conservation documentation (2009), via the Handasa building file';
 
 export const plansFor: Partial<Record<number, Plan[]>> = {
+  // 74 Beit Yosef Eliyahu Shlush, 9 Rothschild / 5 Herzl. Two Handasa files: 00080091 (Gush 7245/11)
+  // holds the historic drawings 1915–1933; 00020050 (7245/13) is the modern conservation/permit file.
+  // Shown: the original dated sheets, then the 2009 measured conservation survey. (Section and side
+  // elevation are kept in the vault, not here, per the plans/elevations-only rule.)
+  74: [
+    {
+      src: require('../assets/images/plans/Rothschild-9-02-principal-elevation-1924.jpg'),
+      kind: 'elevation',
+      year: 1924,
+      date: '7 July 1924',
+      caption:
+        "The principal elevation and first-floor plan, bilingual (Hebrew/French), marking the existing and new parts of the family house. Signed in the title block \"Dressé par l'Ingénieur-Architecte soussigné — Jaffa le 7.7.1924, Zaky Chelouche\" — the documented hand behind the house's public face, from the same Chelouche/Shlush family. The earliest signed professional sheet in the file.",
+      source: HANDASA + ' (file 00080091, Gush 7245/11)',
+    },
+    {
+      src: require('../assets/images/plans/Rothschild-9-01-extension-plan-1915.jpg'),
+      kind: 'plan',
+      year: 1915,
+      date: '8 February 1915',
+      caption:
+        'The earliest surviving sheet in the building file — a pencil extension plan inscribed "Beit Yosef Shlush," in the family\'s own hand. It proves the single-storey house already stood by early 1915 and was being enlarged, nine years before Chelouche\'s signed addition.',
+      source: HANDASA + ' (file 00080091, Gush 7245/11)',
+    },
+    {
+      src: require('../assets/images/plans/Rothschild-9-03-permit-site-plan-1933.jpg'),
+      kind: 'site',
+      year: 1933,
+      date: '30 April 1933',
+      caption:
+        'The 1933 permit site plan (no. 713), titled "a building for Mr. Yosef Shlush, Rothschild 9," showing the existing footprint on the boulevard. The application was received 30 March 1933 and the permit granted a month later — the firmest municipal date in the file.',
+      source: HANDASA + ' (file 00080091; permit 713)',
+    },
+    {
+      src: require('../assets/images/plans/Rothschild-9-04-west-elevation-survey-2009.jpg'),
+      kind: 'elevation',
+      year: 2009,
+      date: 'conservation survey, 2009',
+      caption:
+        "A measured elevation of the west front, to Herzl Street, from the 2009 municipal conservation documentation — the clearest full record of the building as it stands: giant-order pilasters, ornate cast-metal balcony railings, a carved central cartouche, a hipped tiled roof, and a rusticated commercial ground floor. A survey of today's building, not an original drawing.",
+      source: CONSERVATION,
+    },
+    {
+      src: require('../assets/images/plans/Rothschild-9-05-ground-plan-survey-2009.jpg'),
+      kind: 'plan',
+      year: 2009,
+      date: 'conservation survey, 2009',
+      caption:
+        'The measured ground-floor plan from the 2009 conservation survey, the corner set between Rothschild Boulevard and Herzl Street — the level that, by the 1930s, held Café Carlton and the other shops. A survey of the existing building.',
+      source: CONSERVATION,
+    },
+  ],
   // 41 Albrecht Aberle House: Steller's own sheets are not in the app. The Handasa folder 12290080 holds a 2005
   // conservation documentation file with them (viewer only, per Oren). Shown here: Oren's photograph,
   // perspective corrected (evidence of today's front), and an AI restoration of it (illustration only).

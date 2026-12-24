@@ -93,6 +93,13 @@ const curated: Term[] = [
     seenAt: ['Beit Lifshitz'],
   },
   {
+    term: 'Prefabricated decorative concrete',
+    category: 'construction',
+    definition:
+      'Ornamental building parts — balusters, cornices, grilles and relief panels — cast in moulds from concrete rather than carved in stone, then fixed to the façade. Tel Aviv\'s Eclectic houses leaned on them, and local yards such as the Shlush brothers\' produced them as part of the drive to Hebrew labour. (Source: Tel Aviv "Modern Architecture" exhibition wall text; Shlush family record.)',
+    seenAt: ['Beit Yosef Eliyahu Shlush'],
+  },
+  {
     term: 'Pagoda / decorative roof',
     category: 'element',
     definition:
