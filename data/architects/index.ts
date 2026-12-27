@@ -38,6 +38,7 @@ import a026 from './mordechai-zabrodsky-yitzhak-blaks'; // Mordechai Zabrodsky &
 import a027 from './eyal-klein'; // Eyal Klein
 import a028 from './chaim-kris'; // Chaim Kris
 import a029 from './alexander-olitzky'; // Alexander Olitzky
+import a030 from './zvi-sapozhnikov'; // Zvi Sapozhnikov
 
 export const architects: Architect[] = [
   a000,
@@ -70,4 +71,5 @@ export const architects: Architect[] = [
   a027,
   a028,
   a029,
+  a030,
 ];

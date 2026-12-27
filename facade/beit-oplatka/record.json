@@ -1,0 +1,50 @@
+{
+  "photo": {
+    "file": "sv-2011-10.jpg",
+    "source": "street-view",
+    "author": "Google",
+    "date": "October 2011",
+    "licence": "© Google, personal use, credit required",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ucQsLmZ1fXRu9zk4raNEkQ&heading=75&pitch=18&fov=100"
+  },
+  "type": "residential",
+  "straight": {
+    "file": "straight.jpg",
+    "method": "rectify.py",
+    "quad": [
+      320,
+      80,
+      1160,
+      80,
+      1275,
+      700,
+      205,
+      700
+    ],
+    "size_m": null,
+    "note": "scale unknown; 14.5x10 used as proportion only; straight-4x3.jpg is the crop sent to Flow"
+  },
+  "restored": [
+    {
+      "file": "restored-1.png",
+      "tool": "Google Labs Flow",
+      "model": "Nano Banana 3",
+      "date": "2026-12-27",
+      "prompt": 2,
+      "evidence_refs": [],
+      "view_drift_px": [
+        -56,
+        1
+      ]
+    }
+  ],
+  "changes": [
+    "It invented the wall surfaces and windows hidden behind the tree and shrubs, a louvred shutter at the windows on every floor, the timber joinery and entrance door, the plaster colour and finish, the steps, garden wall, basement openings, planting, paving and sky.",
+    "Removed street tree, shrubs, car, green bin, cables, graffiti."
+  ],
+  "conflicts_with_sources": [
+    "Record mentions a corner balcony on columns with a precast-concrete balustrade; this view shows metal railings and no columns."
+  ],
+  "comparison": "compare.jpg reports 45% changed and -56px drift; a 50% overlay (work/overlay.jpg) aligns, so the drift is from removing the tree",
+  "label": "illustration"
+}

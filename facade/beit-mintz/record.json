@@ -1,0 +1,44 @@
+{
+  "building": {
+    "id": 69,
+    "name": "Beit Mintz",
+    "address": "2 Bialik / 39 Allenby",
+    "face": "rounded corner from the Allenby/Bialik junction"
+  },
+  "photo": {
+    "file": "sv-2011-10.jpg",
+    "source": "street-view",
+    "author": "Google",
+    "date": "October 2011",
+    "licence": "© Google, personal use, credit required",
+    "url": "https://www.google.com/maps/@32.0707786,34.7700289,3a,45y,27h,96t/data=!3m6!1e1!3m4!1sYkS2vrXR6_HxQPi8281h0w!2e0!7i13312!8i6656"
+  },
+  "type": "commercial",
+  "type_evidence": "Street View 2011-2019 shows a single-storey corner pavilion with shop and café; no homes above. Prompt 3.",
+  "straight": {
+    "file": "flow-input-4x3.jpg",
+    "method": "ai-prompt-1",
+    "note": "rectify.py not used: curved prow, no four coplanar corners. The file is an unrectified 4:3 crop; straightened by AI: geometry not measured. Scale unknown."
+  },
+  "restored": [
+    {
+      "file": "restored-1.jpg",
+      "tool": "Google Labs Flow",
+      "model": "Nano Banana 3",
+      "date": "2026-12-27",
+      "prompt": "1+3 with keep list",
+      "evidence_refs": [],
+      "view_drift_px": [
+        -7,
+        -20
+      ]
+    }
+  ],
+  "changes": [
+    "It invented the cream roof slab and canopy, the roof-terrace pipe railing, white blinds in the windows, black render, the surfaces and glazing hidden behind the tree and signs, the neighbouring buildings, pavement and sky. Removed: tree, poles, traffic light, signs, bollards, people, vehicles, awning and shop lettering."
+  ],
+  "conflicts_with_sources": [
+    "The record's horizontal balcony and tubular roof railing are not visible in Oct 2011; the railing in the restore was requested in the prompt and is illustrative."
+  ],
+  "label": "illustration"
+}

@@ -1,0 +1,55 @@
+{
+  "photo": {
+    "file": "sv-2011-11.jpg",
+    "source": "street-view",
+    "author": "Google Street View",
+    "date": "November 2011",
+    "licence": "© Google, personal use, credit required",
+    "url": "https://www.google.com/maps/@32.0684608,34.776934,3a,90y,355h,100t/data=!3m6!1e1!3m4!1ssKS7ifKZBZ0jqC7UIAshHg!2e0!7i13312!8i6656"
+  },
+  "type": "shop-residential",
+  "straight": {
+    "file": "straight.jpg",
+    "method": "rectify.py, cropped 4:3",
+    "quad": [
+      564,
+      178,
+      934,
+      61,
+      932,
+      398,
+      552,
+      411
+    ],
+    "size_m": [
+      7.5,
+      6.4
+    ],
+    "ppm": 100,
+    "note": "Scale unknown; size_m is a nominal proportion for the central bays only."
+  },
+  "restored": [
+    {
+      "file": "restored-1.png",
+      "tool": "Google Labs Flow",
+      "date": "2026-12-24",
+      "prompt": "prompt 2 + 1932 elevation; remove one upper storey; prompt 1 (front-on) with rolling blinds on all windows; blind colour match",
+      "drift_px": [
+        -1,
+        1
+      ],
+      "changed_pct": 60
+    }
+  ],
+  "changes": [
+    "Removed shops, awnings, signs, wires, pole, vehicles and people",
+    "Removed one storey and the later roof level",
+    "Added central door with three steps and ground-floor windows and balconies",
+    "Invented or unsupported: window joinery and door panels, ground-floor rolling blinds (matched to upper), the deep roof slab over the balconies, the shape of the roof room, thin balcony rails, gate, street, neighbouring buildings. Upper brown shutters carried over from the 2011 view."
+  ],
+  "conflicts_with_sources": [
+    "1932 permit drawings show two storeys of flats and no shops; the 2011 view has shops, a further storey and a roof level."
+  ],
+  "label": "illustration",
+  "restore_status": "Done 2026-12-24 (illustration)."
+}

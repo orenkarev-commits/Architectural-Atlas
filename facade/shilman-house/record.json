@@ -1,0 +1,75 @@
+{
+  "building": {
+    "id": 34,
+    "name": "Shilman House",
+    "address": "57 Ahad Ha'am Street",
+    "architect": "Genia Averbuch",
+    "year": "1933–34",
+    "face": "Ahad Ha'am Street front, seen obliquely from the opposite pavement"
+  },
+  "photo": {
+    "file": "sv-mar-2015-full.jpg",
+    "source": "street-view",
+    "author": "Google Street View",
+    "date": "March 2015",
+    "licence": "© Google, personal use, credit required",
+    "url": "https://www.google.com/maps/@32.0671281,34.776841,3a,90y,310h,108t/data=!3m6!1e1!3m4!1sO9pYH6tFW0K2-XWZa2Ux3A!2e0",
+    "note": "tilted-up capture; replaces sv-mar-2015.jpg, which cut off the top of the building"
+  },
+  "type": "shop-residential",
+  "type_evidence": "Building data names a pharmacy at ground floor in the 1933 timeline. Ground-floor shopfront window visible in all Street View captures (Oct 2011, Mar 2015, Jan 2018). Homes above. Prompt 3.",
+  "sources_read": [
+    {
+      "what": "Google Street View: position across street (east pavement), heading ~310°, dates Oct 2011 / Mar 2015 / Jan 2018; also close position on building's pavement, same dates",
+      "how": "look and screenshot, Oren's permission 2026-12-24",
+      "used": [
+        "Oct 2011: unrenovated facade, worn grey render, large pharmacy shopfront window, louvred shutters on first floor, deteriorated garden wall with graffiti",
+        "Mar 2015: freshly renovated white facade, rebuilt garden wall with planting beds, same window layout — chosen as facade source (cleanest view, fewest obstructions)",
+        "Jan 2018: same as 2015 but garden has grown"
+      ],
+      "citation": "Google Street View"
+    }
+  ],
+  "street_view_dating": [
+    "major renovation (repaint white, garden wall rebuilt): between Oct 2011 and Mar 2015"
+  ],
+  "straight": {
+    "file": "straight.jpg",
+    "tool": "rectify.py",
+    "quad": [
+      611,
+      154,
+      1018,
+      303,
+      1091,
+      575,
+      552,
+      590
+    ],
+    "size_nominal": [
+      12.5,
+      8
+    ],
+    "scale": "unknown (proportion 1.56 from vanishing points)",
+    "crop": "4:3"
+  },
+  "restored": [
+    {
+      "file": "restored-1.png",
+      "tool": "Google Labs Flow",
+      "model": "Nano Banana 3",
+      "date": "2026-12-26",
+      "runs": 1,
+      "prompt": "prompt 3 verbatim + keep-list and one-shutter-type line",
+      "evidenceImage": null,
+      "invented": "It redrew all the upper shutters as one closed pale type (in 2015 they differ in colour and the middle bay is half open), and invented the plaster surface, the wall right of the drainpipe that the road sign and neighbour hid, paving, steps, planting and sky. The glass rail on the roof is as photographed and is probably modern.",
+      "comparison": "compare.jpg: 24% changed; reported +59 px drift is from the removed road sign (window and entrance positions match)",
+      "flowProject": "https://flow.google.com/project/9d39131c-3dce-4657-ad1f-7b9b96e07a46"
+    }
+  ],
+  "changes": [],
+  "conflicts_with_sources": [
+    "1931 elevation does not match today's front; signature [unclear]; not used as evidence image"
+  ],
+  "label": "AI restoration: illustration only"
+}

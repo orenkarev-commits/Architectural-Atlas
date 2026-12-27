@@ -1,0 +1,40 @@
+{
+ "building": {
+  "id": 61,
+  "name": "Beit Ravnitzki",
+  "address": "80 Ahad Ha'am / 40 Mazeh",
+  "face": "Ahad Ha'am entrance front"
+ },
+ "photo": {
+  "file": "sv-oct-2011.jpg",
+  "source": "street-view",
+  "author": "Google",
+  "date": "2011-10",
+  "licence": "© Google, personal use, credit required",
+  "url": "https://www.google.com/maps/@32.0661035,34.7763453,3a,52y,138h,99t/data=!3m6!1e1!3m4!1sVVsopfc8SLSSFS0se46oTg!2e0!7i13312!8i6656"
+ },
+ "type": "residential",
+ "straight": {
+  "file": "straight.jpg",
+  "method": "rectify.py",
+  "quad": [
+   300,
+   160,
+   1130,
+   167,
+   1130,
+   720,
+   300,
+   720
+  ],
+  "size_m": "unknown; 8.30 x 5.56 used as proportion only",
+  "ppm": 130,
+  "flow_input": "straight-4x3.jpg"
+ },
+ "restored": [],
+ "changes": [],
+ "conflicts_with_sources": [
+  "The 2016 conservation elevation shows the faceted bay front, not this one, so it is not Flow evidence for this view."
+ ],
+ "label": "straightened photo only; restoration pending"
+}

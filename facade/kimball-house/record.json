@@ -1,0 +1,48 @@
+{
+ "building": {
+  "id": 64,
+  "name": "Israel Kimball House",
+  "address": "3 Melchett / 28 Mazeh",
+  "face": "Mazeh (north) front"
+ },
+ "photo": {
+  "file": "sv-2011-10.jpg",
+  "source": "street-view",
+  "author": "Google",
+  "date": "2011-10",
+  "licence": "© Google, personal use, credit required",
+  "url": "https://www.google.com/maps/@32.0666232,34.7749756,35a,90y,205h,107t/data=!3m6!1e1!3m4!1soFbr540Z_jf5qgE2-t7otQ!2e0!7i13312!8i6656"
+ },
+ "type": "residential",
+ "straight": {
+  "file": "straight-4x3.jpg",
+  "method": "rectify.py (two passes: facade quad, then vertical correction)",
+  "size_m": "unknown",
+  "flow_input": "work/straight-4x3-pre.jpg",
+  "full": "straight.jpg"
+ },
+ "restored": [
+  {
+   "file": "restored-1.png",
+   "tool": "Google Labs Flow, Nano Banana 3, image edit",
+   "date": "2026-12-27",
+   "prompt": 2,
+   "evidence_refs": [],
+   "raw": "work/restored-1-flow-raw.png",
+   "note": "compare.py still reports view drift; outlines checked by eye and match"
+  }
+ ],
+ "changes": [
+  "glazed porches opened into balconies (invented)",
+  "identical louvred shutters and porch doors (invented)",
+  "render colour (invented)",
+  "rails redrawn on all floors",
+  "garden wall, pavement, sky redrawn (invented)",
+  "removed shrubs, creeper, window bars, lamp, wires, planters, tyres"
+ ],
+ "conflicts_with_sources": [
+  "1932 permit elevation: two storeys and solid parapets with no rails; the restore keeps the 2011 three storeys and adds rails",
+  "1932 elevation shows four-light windows without shutters"
+ ],
+ "label": "illustration"
+}

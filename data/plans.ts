@@ -212,6 +212,26 @@ export const plansFor: Partial<Record<number, Plan[]>> = {
       source:
         HANDASA + ' — file 00160141 (Balfour 14); undated unsigned plan (\u05EA\u05D5\u05DB\u05E0\u05D9\u05D5\u05EA \u05DC\u05D0 \u05D7\u05EA\u05D5\u05DE\u05D5\u05EA), 1/1/1900 placeholder.',
     },
+    {
+      src: require('../assets/images/plans/Balfour-14-02-street-view-2011-straightened.jpg'),
+      kind: 'elevation',
+      // year 0: not a period drawing, so it must not show as the building's earliest drawing.
+      year: 0,
+      date: "captured October 2011",
+      caption:
+        "The Balfour Street front in October 2011, perspective corrected: three storeys around a taller entrance bay, arched doors up a flight of steps, two arched windows on the left wing. Street trees hide parts of it. Scale unknown.",
+      source: "Google Street View, October 2011, © Google; straightened with rectify.py, no AI",
+    },
+    {
+      src: require('../assets/images/plans/Balfour-14-03-ai-restoration.jpg'),
+      kind: 'elevation',
+      // year 0: not a period drawing, so it must not show as the building's earliest drawing.
+      year: 0,
+      date: "made 26/12/2026",
+      caption:
+        "AI restoration (Google Flow), an illustration of how the front may have looked, not a record. It shows the third floor added in 1943. It invented the wall surfaces and windows hidden behind the trees, vines and air conditioners, the timber joinery and doors, the plaster colour, the planting, paving edges and sky. The sign lettering was redrawn from wording we supplied; only its last words can be read in the 2011 view.",
+      source: "AI illustration, Google Labs Flow, from Google Street View, October 2011 (© Google)",
+    },
   ],
   52: [
     {
@@ -245,6 +265,26 @@ export const plansFor: Partial<Record<number, Plan[]>> = {
       source:
         HANDASA + ' — file 00110660 (Ahad Ha\u2019am 66 / Bezalel Yafe 7); historic site plan approved 10 Dec 1939.',
     },
+    {
+      src: require('../assets/images/plans/Bezalel-Yafe-7-02-street-view-2011-straightened.jpg'),
+      kind: 'elevation',
+      // year 0: not a period drawing, so it must not show as the building's earliest drawing.
+      year: 0,
+      date: "captured October 2011",
+      caption:
+        "The Bezalel Yafe front in October 2011, perspective corrected: three storeys, polygonal bays with stepped cornices, patterned metal balcony railings below, solid box balconies above, and the arched entrance. A street tree and shrubs hide the middle. Scale unknown.",
+      source: "Google Street View, October 2011, © Google; straightened with rectify.py, no AI",
+    },
+    {
+      src: require('../assets/images/plans/Bezalel-Yafe-7-03-ai-restoration.jpg'),
+      kind: 'elevation',
+      // year 0: not a period drawing, so it must not show as the building's earliest drawing.
+      year: 0,
+      date: "made 27/12/2026",
+      caption:
+        "AI restoration (Google Flow), an illustration of how the front may have looked, not a record. It invented the wall surfaces and windows hidden behind the tree and shrubs, a louvred shutter at the windows on every floor, the timber joinery and entrance door, the plaster colour and finish, the steps, garden wall, basement openings, planting, paving and sky.",
+      source: "AI illustration, Google Labs Flow, from Google Street View, October 2011 (© Google)",
+    },
   ],
   61: [
     {
@@ -262,9 +302,19 @@ export const plansFor: Partial<Record<number, Plan[]>> = {
       year: 2016,
       date: '23/6/2016',
       caption:
-        "Berlin's 1929 originals aren't digitised; this measured façade elevation is from the 2016–19 conservation set — the flat-roofed silicate-brick front (the sheet notes the 1933 brickwork and a 1954 addition). A record of the façade, not the original permit.",
+        "Berlin's 1929 originals aren't digitised; this measured façade elevation is from the 2016–19 conservation set — the flat-roofed silicate-brick front (the sheet notes the 1933 brickwork and a 1954 addition). A record of the façade, not the original permit. Its dimension chain matches the faceted bay front on the 1929 plan, so it is not the Ahad Ha\u2019am entrance front (Atlas reading).",
       source:
         HANDASA + ' — file 00110800 (Ahad Ha\u2019am 80 / Mazeh 40); conservation elevations, 23 Jun 2016.',
+    },
+    {
+      src: require('../assets/images/plans/Ahad-Haam-80-03-street-view-2011-straightened.jpg'),
+      kind: 'elevation',
+      // year 0: not a period drawing, so it must not show as the building's earliest drawing.
+      year: 0,
+      date: 'captured October 2011',
+      caption:
+        "The Ahad Ha'am front in October 2011, before conservation, perspective corrected: a recessed entrance up a flight of steps between brick piers, panels of patterned brickwork over the ground-floor windows, louvred shutters, and a brick garden wall with an iron gate. Palms, trees and a sign hide much of it. Scale unknown.",
+      source: 'Google Street View, October 2011, \u00a9 Google; straightened with rectify.py, no AI',
     },
   ],
   57: [
@@ -310,6 +360,25 @@ export const plansFor: Partial<Record<number, Plan[]>> = {
         "Beit Ussishkin's own 1922 drawings aren't digitised; this is the Allenby-Street elevation (1:100) from the conservation set — the historic two-storey masonry base and its arched windows drawn beneath the later steel-and-glass addition. A measured record of the façade, not the original permit.",
       source:
         HANDASA + ' — file 00040070 (Gush 6909/21); historic-preservation drawings, 29 Oct 2008.',
+    },
+    {
+      src: require('../assets/images/plans/HaYarkon-52-03-street-view-2015-straightened.jpg'),
+      kind: 'elevation',
+      // year 0: not a period drawing, so it must not show as the building's earliest drawing.
+      year: 0,
+      date: 'captured March 2015',
+      caption:
+        'The HaYarkon front in March 2015, perspective corrected: the stone pointed-arch entrance, the central oriel, triple pointed loggias on both wings and, behind the parapet, the 1999 glass floors. Scale unknown.',
+      source: 'Google Street View, March 2015 (© Google); perspective corrected',
+    },
+    {
+      src: require('../assets/images/plans/HaYarkon-52-04-ai-restoration.jpg'),
+      kind: 'elevation',
+      year: 0,
+      date: 'made 27/12/2026',
+      caption:
+        'AI restoration (Google Flow), an illustration of how the front may have looked, not a record. Made from the 2015 view. It removed the 1999 floors and invented the shopfronts, shutters, door, render colour, the zigzag parapet across the wings and the surroundings.',
+      source: 'AI illustration, Google Labs Flow, from Google Street View, March 2015 (© Google)',
     },
   ],
   27: [
@@ -732,8 +801,27 @@ export const plansFor: Partial<Record<number, Plan[]>> = {
       year: 1931,
       date: '12/2/1931',
       caption:
-        "Front elevation signed off 12 Feb 1931 — the permit drawing, two years ahead of the 1933 completion. Averbuch's plain modernist face, titled 'Beit Shilman, 57 Ahad Ha'am'.",
+        "Front elevation stamped 12 February 1931, headed for Shilman at 57 Ahad Ha'am. It shows a lower house than the one standing today, with a roof room and two balconies, so it is not a drawing of the present front. The signature has not been read.",
       source: HANDASA,
+    },
+    {
+      src: require('../assets/images/plans/Ahad-Haam-57-02-street-view-2015-straightened.jpg'),
+      kind: 'elevation',
+      // year 0: not a period drawing, so it must not show as the building's earliest drawing.
+      year: 0,
+      date: 'captured March 2015',
+      caption:
+        "The Ahad Ha'am front in March 2015, perspective corrected: a single shop window and the recessed entrance on the raised ground floor, a shuttered window band under a thin concrete shade, and a solid white upper level. Scale unknown.",
+      source: 'Google Street View, March 2015, © Google; straightened with rectify.py, no AI',
+    },
+    {
+      src: require('../assets/images/plans/Ahad-Haam-57-03-ai-restoration.jpg'),
+      kind: 'elevation',
+      year: 0,
+      date: 'made 26/12/2026',
+      caption:
+        "AI restoration (Google Flow), an illustration, not a record. It redrew all the upper shutters as one closed pale type (in 2015 they differ in colour and the middle bay is half open), and invented the plaster surface, the wall right of the drainpipe that the road sign and neighbour hid, paving, steps, planting and sky. The glass rail on the roof is as photographed and is probably modern.",
+      source: 'AI illustration, Google Labs Flow, from Google Street View, March 2015 (© Google)',
     },
   ],
   28: [
@@ -767,6 +855,28 @@ export const plansFor: Partial<Record<number, Plan[]>> = {
       source: HANDASA,
     },
   ],
+  60: [
+    {
+      src: require('../assets/images/plans/Raziel-15-01-street-view-2012-straightened.jpg'),
+      kind: 'elevation',
+      // year 0: not a period drawing, so it must not show as the building's earliest drawing.
+      year: 0,
+      date: "captured January 2012",
+      caption:
+        "The front in January 2012, perspective corrected: the carved stone curtain over the left doorway, a pointed-arch entrance beside it, two floors with half-round windows and a balcony glazed in later, and an attic floor under the cornice. Scale unknown. The low ruined wall to the right is not identified.",
+      source: "Google Street View, January 2012, © Google; straightened with rectify.py, no AI",
+    },
+    {
+      src: require('../assets/images/plans/Raziel-15-02-ai-restoration.jpg'),
+      kind: 'elevation',
+      // year 0: not a period drawing, so it must not show as the building's earliest drawing.
+      year: 0,
+      date: "made 26/12/2026",
+      caption:
+        "AI restoration (Google Flow), an illustration of how the front may have looked, not a record. Made from the January 2012 view. It invented the three arched windows behind the balcony, the top-floor joinery, the railing, the timber doors, the cornice and stone trim, the rebuilt right wing and left wall, the street and the sky. It dropped the blind arches under the cornice and shows no inscription.",
+      source: "AI illustration, Google Labs Flow, from Google Street View, January 2012 (© Google)",
+    },
+  ],
   39: [
     {
       src: require('../assets/images/plans/Sheinkin-55-01-plan-1932.jpg'),
@@ -786,8 +896,47 @@ export const plansFor: Partial<Record<number, Plan[]>> = {
         "The Sheinkin-Street elevation (with section and plan) from the December 1932 sheet — the 'addition of a building to the house of Mrs. Rivka Kahana,' municipal permit 134, plan 4104.",
       source: HANDASA,
     },
+    {
+      src: require('../assets/images/plans/Sheinkin-55-03-street-view-2011-straightened.jpg'),
+      kind: 'elevation',
+      // year 0: not a period drawing, so it must not show as the building's earliest drawing.
+      year: 0,
+      date: "captured November 2011",
+      caption:
+        "The front in November 2011, perspective corrected: shops at street level, two floors of flats above them and a set-back roof level. Scale unknown. The blank corner is where the captured view ended.",
+      source: "Google Street View, November 2011, © Google; straightened with rectify.py, no AI",
+    },
+    {
+      src: require('../assets/images/plans/Sheinkin-55-04-ai-restoration.jpg'),
+      kind: 'elevation',
+      // year 0: not a period drawing, so it must not show as the building's earliest drawing.
+      year: 0,
+      date: "made 24/12/2026",
+      caption:
+        "AI restoration (Google Flow), an illustration of how the front may have looked, not a record. Made from the 2011 view and told to follow the December 1932 elevation: two storeys, no shops, a central door up three steps. It invented the joinery and door panels, the ground-floor rolling blinds (matched to the upper ones in the 2011 view), the deep roof slab over the balconies, the shape of the roof room, the thin balcony rails, the gate, the street and the neighbouring buildings.",
+      source: "AI illustration, Google Labs Flow, from Google Street View, November 2011 (© Google) and the 1932 Handasa elevation",
+    },
   ],
   36: [
+    {
+      src: require('../assets/images/plans/Ahad-Haam-92-02-street-view-2011-straightened.jpg'),
+      kind: 'elevation',
+      // year 0: not a period drawing, so it must not show as the building's earliest drawing.
+      year: 0,
+      date: "captured October 2011",
+      caption:
+        "The front in October 2011, perspective corrected: two balconied wings either side of a recessed centre with iron-railed balconies, white louvred shutters and a low garden wall. The top two floors are the 2010 addition. Scale unknown.",
+      source: "Google Street View, October 2011, © Google; straightened with rectify.py, no AI",
+    },
+    {
+      src: require('../assets/images/plans/Ahad-Haam-92-03-ai-restoration.jpg'),
+      kind: 'elevation',
+      year: 0,
+      date: 'made December 2026',
+      caption:
+        "AI restoration (Google Flow), an illustration of how the front may have looked, not a record. Made from the 2011 view and told to show three storeys, as before the 2010 addition. It invented the parapets, the cream colour, the door and the path. No original elevation has been seen.",
+      source: 'AI illustration, Google Labs Flow, from Google Street View, October 2011 (© Google)',
+    },
     {
       src: require('../assets/images/plans/Ahad-Haam-92-01-plan-1930.jpg'),
       kind: 'plan',
@@ -961,6 +1110,25 @@ export const plansFor: Partial<Record<number, Plan[]>> = {
         "The original signed permit drawing — Magidovitch's 1931 floor plan for the Nathaniel corner, its title block naming Allenby 82 / Rambam 26 and the municipal stamp reading 12 Oct 1931 (permit 895). The angular corner and the stair core read straight off the sheet.",
       source: HANDASA,
     },
+    {
+      src: require('../assets/images/plans/Rambam-26-03-allenby-front-street-view-2015-straightened.jpg'),
+      kind: 'elevation',
+      // year 0: not a period drawing, so it must not show as the building's earliest drawing.
+      year: 0,
+      date: "captured March 2015",
+      caption:
+        "The Allenby front in March 2015, perspective corrected: shops below, two floors of chevron-relief balconies either side of a faceted central bay. A tree, poles and a bus hide parts of it. Scale unknown.",
+      source: "Google Street View, March 2015, © Google; straightened with rectify.py, no AI",
+    },
+    {
+      src: require('../assets/images/plans/Rambam-26-04-allenby-front-ai-restoration.jpg'),
+      kind: 'elevation',
+      year: 0,
+      date: "made 27/12/2026",
+      caption:
+        "AI restoration (Google Flow), an illustration of how the front may have looked, not a record. It was made from the 2015 view with the 1931 elevation as reference. It invented the shopfronts, the shutters, the plaster colour, the surfaces hidden by the tree and bus, the pavement and the sky, and it removed signs, wires, air conditioners and roof antennas.",
+      source: "AI illustration, Google Labs Flow, from Google Street View, March 2015 (© Google)",
+    },
   ],
   63: [
     {
@@ -1000,7 +1168,7 @@ export const plansFor: Partial<Record<number, Plan[]>> = {
       year: 1932,
       date: '31/7/1932',
       caption:
-        "Signed permit-elevation (with plan) of 31 July 1932 — the north wing's original permit set.",
+        "Signed permit-elevation (with plan) of 31 July 1932, titled as the Mazeh Street front: two storeys, hooded windows and solid balcony parapets — the north wing's original permit set.",
       source: HANDASA,
     },
     {
@@ -1011,6 +1179,64 @@ export const plansFor: Partial<Record<number, Plan[]>> = {
       caption:
         "The 1932 permit sheet for 'the house of Mr. Israel Kimball' at the Mazeh–Melchett corner — floor plan, section and site plan (plan 1929, approved 31 July 1932).",
       source: HANDASA,
+    },
+    {
+      src: require('../assets/images/plans/Melchett-3-03-street-view-2011-straightened.jpg'),
+      kind: 'elevation',
+      // year 0: not a period drawing, so it must not show as the building's earliest drawing.
+      year: 0,
+      date: 'captured October 2011',
+      caption:
+        "The Mazeh front in October 2011, before conservation, perspective corrected: three storeys, the corner porches glazed in, hooded windows in the middle bay and pipe rails on the balconies. Shrubs hide part of the ground floor. Scale unknown.",
+      source: 'Google Street View, October 2011 (© Google); perspective corrected',
+    },
+    {
+      src: require('../assets/images/plans/Melchett-3-04-ai-restoration.jpg'),
+      kind: 'elevation',
+      year: 0,
+      date: 'made 27/12/2026',
+      caption:
+        "AI restoration (Google Flow), an illustration of how the front may have looked, not a record. Made from the 2011 view. It opened the glazed porches and invented the shutters, doors, plaster colour, rails, hidden surfaces, garden wall, pavement and sky. The 1932 permit drawing shows two storeys with solid parapets and no rails.",
+      source: 'AI illustration, Google Labs Flow, from Google Street View, October 2011 (© Google)',
+    },
+  ],
+  73: [
+    {
+      src: require('../assets/images/plans/Hashmonaim-72-03-elevation-1933.jpg'),
+      kind: 'elevation',
+      year: 1933,
+      date: '26/12/1933',
+      caption:
+        "The front as first permitted: two storeys, window bands either side of a stair window of small square panes, and balconies with pipe rails to the right. Signed for the owners by Miriam Knoll (Handasa 00690720, permit 571). The scan is very faint; contrast raised.",
+      source: HANDASA,
+    },
+    {
+      src: require('../assets/images/plans/Hashmonaim-72-04-elevation-1935.jpg'),
+      kind: 'elevation',
+      year: 1935,
+      date: '23/9/1935',
+      caption:
+        "The addition of a third floor, 1:100, for Menahem and Miriam Knoll, signed by the designer Zvi Sapozhnikov. The sheet itself is dated 11 November 1933; it is filed with permit 1599 of 1935 (Handasa 00690720, Gush 7440/10). The stair window is drawn flat, not as the bowed glass bay standing today.",
+      source: HANDASA,
+    },
+    {
+      src: require('../assets/images/plans/Hashmonaim-72-01-street-view-2015-straightened.jpg'),
+      kind: 'elevation',
+      // year 0: not a period drawing, so it must not show as the building's earliest drawing.
+      year: 0,
+      date: "captured March 2015",
+      caption:
+        "The front before conservation, March 2015: enclosed balconies on the right, window bars and cracked render. Perspective corrected without AI; parts of the sky and a patch of garden wall at the edge are filled in. Scale unknown.",
+      source: "Google Street View, March 2015, © Google",
+    },
+    {
+      src: require('../assets/images/plans/Hashmonaim-72-02-ai-restoration.jpg'),
+      kind: 'elevation',
+      year: 0,
+      date: "made 27/12/2026",
+      caption:
+        "AI restoration (Google Flow), an illustration of how the front may have looked, not a record. It invented the render colour, one matching shutter type, the door, the repaired garden wall, the pavement, sky, trees and neighbouring buildings, and took the open balconies with solid fronts from the conserved building (the 1930s drawing shows pipe rails). Removed: road sign, trees, wires, pipes, window bars and notice.",
+      source: "AI illustration, Google Labs Flow, from Google Street View, March 2015 (© Google)",
     },
   ],
   71: [
@@ -1058,6 +1284,47 @@ export const plansFor: Partial<Record<number, Plan[]>> = {
       caption:
         "The finished block as drawn for permit 285, stamped 1 March 1935: cantilevered balconies banded across each floor and curving round the corner, the stair marked by a full-height strip window. Title: “House of Mr Shaul and Mrs Hana Fried, Mazeh corner Yehuda Halevi, Lev Tel Aviv B, plot 6”; engineer A. Olitzky.",
       source: HANDASA,
+    },
+    {
+      src: require('../assets/images/plans/Mazeh-49-06-street-view-2011-straightened.jpg'),
+      kind: 'elevation',
+      // year 0: not a period drawing, so it must not show as the building's earliest drawing.
+      year: 0,
+      date: 'captured October 2011',
+      caption:
+        "The Mazeh front in October 2011, before conservation, perspective corrected: shops below, two floors of balconies with green louvred shutters, and the stair tower with small square windows where the 1935 drawing shows one tall strip window. A street tree hides part of it. Scale unknown.",
+      source: 'Google Street View, October 2011, © Google; straightened with rectify.py, no AI',
+    },
+    {
+      src: require('../assets/images/plans/Mazeh-49-07-ai-restoration.jpg'),
+      kind: 'elevation',
+      year: 0,
+      date: 'made 27/12/2026',
+      caption:
+        "AI restoration (Google Flow), an illustration of how the front may have looked, not a record. Made from the 2011 view; the tall stair window follows the 1935 permit elevation. It invented the shopfronts, awnings, the separate door at the foot of the tower, the plaster colour, hidden surfaces, the pavement and the sky, and removed the tree, vehicles, wires and roof fencing.",
+      source: 'AI illustration, Google Labs Flow, from Google Street View, October 2011 (© Google)',
+    },
+  ],
+  69: [
+    {
+      src: require('../assets/images/plans/Allenby-39-01-street-view-2011.jpg'),
+      kind: 'elevation',
+      // year 0: not a period drawing, so it must not show as the building's earliest drawing.
+      year: 0,
+      date: "captured October 2011",
+      caption:
+        "The rounded corner in October 2011: a single storey with curved shopfront, high ribbon windows and a dark curved roof edge, partly behind a tree. Not rectified (curved front). Scale unknown.",
+      source: "Google Street View, October 2011, © Google",
+    },
+    {
+      src: require('../assets/images/plans/Allenby-39-02-ai-restoration.jpg'),
+      kind: 'elevation',
+      // year 0: not a period drawing, so it must not show as the building's earliest drawing.
+      year: 0,
+      date: "made 27/12/2026",
+      caption:
+        "AI restoration (Google Flow), an illustration of how the front may have looked, not a record. It invented the cream roof slab and canopy, the roof-terrace pipe railing, white blinds in the windows, black render, the surfaces and glazing hidden behind the tree and signs, the neighbouring buildings, pavement and sky. Removed: tree, poles, traffic light, signs, bollards, people, vehicles, awning and shop lettering.",
+      source: "AI illustration, Google Labs Flow, from Google Street View, October 2011 (© Google)",
     },
   ],
 };

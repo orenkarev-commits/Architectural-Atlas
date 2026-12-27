@@ -1,0 +1,71 @@
+{
+ "building": {
+  "id": 73,
+  "name": "HaHashmonaim 72",
+  "address": "HaHashmonaim 72",
+  "architect": "Zvi Sapozhnikov",
+  "year": 1933,
+  "face": "street front"
+ },
+ "photo": {
+  "file": "sv-2015-03.jpg",
+  "source": "street-view",
+  "author": "Google Street View",
+  "date": "March 2015",
+  "licence": "© Google, personal use, credit required",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=oXe7M0rlBuqyjsRXls3GGw&heading=176&pitch=14&fov=90"
+ },
+ "type": "residential",
+ "straight": {
+  "file": "straight.jpg",
+  "method": "rectify.py",
+  "quad": [
+   458,
+   260,
+   1055,
+   59,
+   1148,
+   503,
+   422,
+   503
+  ],
+  "size_nominal": [
+   15.6,
+   7.5
+  ],
+  "scale": "unknown",
+  "crop": "straight-4x3.jpg (x 150..1830, y 20..1280; sky gaps and Street View arrow filled)"
+ },
+ "restored": [
+  {
+   "file": "restored-1.jpg",
+   "tool": "Google Labs Flow",
+   "model": "Nano Banana 3",
+   "date": "2026-12-27",
+   "prompt": "2 + keep/remove list",
+   "evidence_refs": [
+    "evidence-conserved-2019.jpg"
+   ],
+   "view_drift_px": [
+    58,
+    3
+   ],
+   "drift_note": "Warning is mostly the replaced sky and trees; building edges sit within about 16 px on a visual check"
+  }
+ ],
+ "changes": [
+  "road sign, trees, wires, wall pipes, window bars, fence notice removed",
+  "render repaired, off-white",
+  "one shutter type on all windows",
+  "right-hand balconies opened (from the 2019 conserved view)",
+  "door redrawn",
+  "garden wall, pavement, sky, neighbours redrawn"
+ ],
+ "conflicts_with_sources": [
+  "1935-permit elevation shows pipe rails on the balconies; restore shows solid fronts",
+  "1935-permit elevation shows a flat narrow stair strip; restore keeps the as-built bowed bay",
+  "original door has a geometric pattern on the drawing; restore invents a plain door"
+ ],
+ "flowProject": "https://flow.google.com/project/9f3de12d-817f-4046-b144-6f7df208a49d",
+ "label": "AI restoration: illustration only"
+}

@@ -1,0 +1,83 @@
+{
+ "building": {
+  "id": 71,
+  "name": "Fried House",
+  "address": "Mazeh 49 / Yehuda Halevi 99",
+  "architect": "Alexander Olitzky",
+  "year": "1931–35",
+  "face": "Mazeh front"
+ },
+ "photo": {
+  "file": "sv-oct-2011.jpg",
+  "source": "street-view",
+  "author": "Google Street View",
+  "date": "October 2011",
+  "licence": "© Google, personal use, credit required",
+  "url": "https://www.google.com/maps/@32.0657491,34.7783397,3a,90y,10h,102t/data=!3m6!1e1!3m4!1sqwCw32kT2Fow6y5F1Yvi5g!2e0"
+ },
+ "type": "shop-residential",
+ "straight": {
+  "file": "straight.jpg",
+  "method": "rectify.py",
+  "quad": [
+   420,
+   165,
+   1180,
+   165,
+   1236,
+   582,
+   379,
+   582
+  ],
+  "size_nominal": [
+   11.21,
+   5.99
+  ],
+  "scale": "unknown (proportion from the camera angle)",
+  "crop": "straight-4x3.jpg (x 137..1202)",
+  "note": "screenshot mouse pointer patched out after upload"
+ },
+ "restored": [
+  {
+   "file": "restored-1.png",
+   "tool": "Google Labs Flow",
+   "model": "Nano Banana 3",
+   "date": "2026-12-27",
+   "prompt": "3 + keep/remove list",
+   "view_drift_px": [
+    2,
+    1
+   ]
+  },
+  {
+   "file": "restored-2.png",
+   "chosen": true,
+   "tool": "Google Labs Flow",
+   "model": "Nano Banana 3",
+   "date": "2026-12-27",
+   "prompt": "edit of restored-1: stair strip window only",
+   "evidence_refs": [
+    "evidence-elevation-1935.jpg"
+   ],
+   "view_drift_px": [
+    20,
+    1
+   ],
+   "drift_note": "false alarm from the new strip window: restored-1 vs restored-2 is +0/+0 px, 2% changed"
+  }
+ ],
+ "changes": [
+  "tree, motorcycles, bicycles, bins, bollards, wires, signs, roof fencing removed",
+  "render repaired and painted off-white",
+  "one green shutter type on all upper windows",
+  "shopfronts and awnings redrawn",
+  "door added at the foot of the stair tower",
+  "tall stair strip window added from the 1935 elevation"
+ ],
+ "conflicts_with_sources": [
+  "1935 elevation shows a residential ground floor with balconies and a central entrance; the restore keeps the later shops",
+  "1935 elevation shows double pipe rails on the balconies and a different window layout; the restore follows the 2011 openings"
+ ],
+ "flowProject": "https://flow.google.com/project/5d4b7f7d-c366-40a4-862f-cbf2705573de",
+ "label": "AI restoration: illustration only"
+}

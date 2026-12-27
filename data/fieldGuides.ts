@@ -29,7 +29,7 @@ export const fieldGuides: Partial<Record<number, FieldGuide[]>> = {
     {
       on: 'photo',
       ratio: 1152 / 1536,
-      caption: 'Reading the front of HaHashmonaim 72 from the street photograph (visible fabric only — no archive drawing yet)',
+      caption: 'Reading the front of HaHashmonaim 72 from the street photograph (visible fabric only)',
       pins: [
         { x: 50, y: 30, term: 'Glazed stairwell', note: 'A tall, narrow strip of glazing lighting the stair the full height of the front — a thermometer window, the signature move of the White City stairwell façade.' },
         { x: 50, y: 48, term: 'Rounded surrounds', note: 'The glazed strip is crossed by stacked, projecting rounded bands — a streamlined, nautical reading of the stairwell mullions. Read as plastered concrete; construction unconfirmed.' },

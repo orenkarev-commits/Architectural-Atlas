@@ -1,0 +1,41 @@
+{
+  "photo": {
+    "file": "sv-2011-10.jpg",
+    "source": "street-view",
+    "author": "Google",
+    "date": "October 2011",
+    "licence": "© Google, personal use, credit required",
+    "url": "https://www.google.com/maps/@32.0676421,34.7741173,32a,75y,180h,90t/data=!3m8!1e1!3m6!1slf_5ci8Sl5YJ8mnThVto7A!2e0!5s20111001T000000"
+  },
+  "type": "institutional",
+  "prompt": 2,
+  "notes": "Institutional/public building (health center), no shopfront. Prompt 2 chosen: arched entrance is institutional, not commercial. Three storeys (third added 1943). Oct 2011 chosen as best capture: least tree obstruction, clearest view of entrance and right wing. Left wing obscured by large ficus trees in all captures. No post-restoration (2022-23) capture available. Address chip 29 Balfour St is the camera position; the building is 14 Balfour Street.",
+  "straighten": {
+    "tool": "rectify.py",
+    "quad": [
+      467,
+      246,
+      1400,
+      172,
+      1400,
+      388,
+      467,
+      392
+    ],
+    "scale": "unknown",
+    "crop": "4:3",
+    "note": "Maps UI masked and mouse cursor patched out; scale unknown"
+  },
+  "restoration": {
+    "file": "restored-1.png",
+    "tool": "Google Labs Flow",
+    "model": "Nano Banana 3",
+    "date": "2026-12-26",
+    "runs": 2,
+    "prompt": "prompt 2 verbatim + keep-list/removal line; second edit corrected the sign lettering (first run wrote a false inscription)",
+    "evidenceImage": null,
+    "invented": "It invented the wall surfaces and windows hidden behind the trees, vines and air conditioners, the timber joinery and doors, the plaster colour, the planting, paving edges and sky. The sign lettering was redrawn from wording we supplied; only its last words can be read in the 2011 view.",
+    "comparison": "compare.jpg: 62% changed; reported drift -52/+59 px is a false alarm from tree removal (50% overlay aligns)",
+    "flowProject": "https://flow.google.com/project/56d451a6-85ec-44ab-8847-70df4419e36a"
+  }
+}

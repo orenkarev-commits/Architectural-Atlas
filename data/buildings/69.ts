@@ -11,7 +11,7 @@ const record: Building = {
   styleNote: 'A hundred years of cafés at Bialik 2',
   address: '2 Bialik Street / 39 Allenby',
   geo: '2 Bialik Street, Tel Aviv-Yafo, Israel',
-  resolved: { lat: 32.07155, lng: 34.77155 },
+  resolved: { lat: 32.07093, lng: 34.77012 },
   image: IMG,
   whyItMatters:
     "It matters as a building made for sociability — a modernist corner given over from the start to the café as the young city's public living room. Its rounded, ship's-prow corner and glazed shopfront turn to greet three streets, and its roof became an open-air social room; the International Style here is not austere but theatrical, an architecture of looking, meeting and being seen.",
@@ -25,6 +25,7 @@ const record: Building = {
     { year: '1996', note: 'Café Bialik reopens the corner as a music-and-nightlife venue.' },
     { year: '2002', note: 'On 30 March a suicide bombing on the corner — claimed by the Al-Aqsa Martyrs’ Brigades — kills one, Rachel Tzarchi, and wounds many: a scar in a building otherwise made for gathering.' },
     { year: '2007–11', note: 'The owner, Daniella Weiss, wins a permit to demolish the corner for a tower; a residents’ campaign — the architect Dan Levin among them — overturns it, and the building is kept and protected under conservation plan TA/2650/B.' },
+    { year: '2011–19', note: "Street View captures (2011–19) show the corner block as a single storey with a curved shopfront and roof edge: a shop (JIN-G, October 2011) at no. 39 and a café on the Bialik side (February 2019)." },
     { year: '2021–25', note: "Gidi Bar Orian's practice keeps the historic corner and raises new residential floors above and behind it — preservation carried out while developing." },
   ],
   thread: 'One corner that has poured coffee for a hundred years.',

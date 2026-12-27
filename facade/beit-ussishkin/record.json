@@ -1,0 +1,64 @@
+{
+ "building": {
+  "id": 66,
+  "name": "Beit Ussishkin",
+  "address": "52 HaYarkon / 7 Allenby",
+  "face": "HaYarkon (west) front"
+ },
+ "photo": {
+  "file": "sv-2015-03.jpg",
+  "source": "street-view",
+  "author": "Google",
+  "date": "2015-03",
+  "licence": "© Google, personal use, credit required",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=mYap1aaLrwD6PnWZW6vqAw&heading=112&pitch=18&fov=100"
+ },
+ "type": "shop-residential",
+ "straight": {
+  "file": "straight-4x3.jpg",
+  "method": "rectify.py",
+  "quad": [
+   430,
+   137,
+   1167,
+   186,
+   1303,
+   636,
+   328,
+   655
+  ],
+  "size_m": "unknown (19x16 proportion assumed by eye)",
+  "full": "straight.jpg",
+  "flow_input": "work/straight-4x3-pre.jpg",
+  "note": "UI marks and the right edge patched in the 4:3 crop (off the building)"
+ },
+ "restored": [
+  {
+   "file": "restored-1.png",
+   "tool": "Google Labs Flow, Nano Banana 3, image edit",
+   "date": "2026-12-27",
+   "prompt": 3,
+   "evidence_refs": [],
+   "raw": "work/restored-1-flow-raw.jpg",
+   "view_drift_px": [
+    0,
+    1
+   ]
+  }
+ ],
+ "changes": [
+  "removed the 1999 glass-and-steel floors and glass rails",
+  "continued the zigzag parapet across both wings (invented)",
+  "new dark ground-floor frames and shopfronts (invented)",
+  "louvred shutters on the two tall arched windows, dark timber frames",
+  "entrance door and iron gate redrawn",
+  "removed palms, skip, lamp posts, signs, window lettering, drain pipes",
+  "render colour, pavement, sky and neighbouring buildings redrawn"
+ ],
+ "conflicts_with_sources": [
+  "ground-floor shopfronts have no source; the record says the house was built for living, with shops later",
+  "zigzag parapet on the wings is not visible in any capture read",
+  "not the 1922 state: the record gives two storeys in 1922 and a third floor in the 1930s"
+ ],
+ "label": "illustration"
+}

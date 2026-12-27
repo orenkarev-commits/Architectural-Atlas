@@ -1,0 +1,61 @@
+{
+ "photo": {
+  "file": "sv-oct-2011.jpg",
+  "source": "street-view",
+  "author": "Google",
+  "date": "2011-10",
+  "licence": "(c) Google, personal use, credit required",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.067429,34.77693&heading=118&pitch=20&fov=100"
+ },
+ "type": "residential",
+ "straight": {
+  "file": "straight.jpg",
+  "method": "rectify.py",
+  "quad": [
+   437,
+   36,
+   899,
+   135,
+   1016,
+   615,
+   247,
+   610
+  ],
+  "size_m": [
+   15,
+   17
+  ],
+  "size_note": "assumed proportion, scale unknown",
+  "ppm": 100
+ },
+ "restored": [
+  {
+   "file": "restored-1.png",
+   "tool": "Google Labs Flow (Nano Banana 3)",
+   "date": "2026-12-28",
+   "prompt": 2,
+   "evidence_refs": [],
+   "runs": 2,
+   "view_drift_px": [
+    0,
+    -18
+   ],
+   "drift_note": "reading comes from the removed upper floors; lower floors line up by eye",
+   "project": "https://flow.google.com/project/e4c02c9b-f616-4e04-9301-40599d9d147f"
+  }
+ ],
+ "changes": [
+  "two top floors and rooftop structures removed (2010 addition), in a second edit",
+  "new flat parapets and mouldings on wings and centre",
+  "cream render instead of the pale blue-white of 2011",
+  "one louvred shutter type on every floor",
+  "door and front path redrawn",
+  "cars, plants on balconies, number sign, cursor removed",
+  "sky redrawn"
+ ],
+ "conflicts_with_sources": [
+  "render colour, parapet shape and door design are not documented",
+  "the 1928 front may have differed: no original elevation has been seen"
+ ],
+ "label": "illustration"
+}

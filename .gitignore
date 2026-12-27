@@ -11,3 +11,6 @@ dist-preview/
 undefined
 .qa/
 .qa-push.log
+
+# built by facade-elevation/scripts/collect.py; the originals are in facade/<building>/
+facade/_all/

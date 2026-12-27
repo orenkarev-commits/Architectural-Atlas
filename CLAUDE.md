@@ -54,8 +54,10 @@ and a decision disagree, the decision holds (library README, "Precedence").
   The results match the words separately, so open each hit and read it.
 
 ## Pictures
-- Street View and Google Earth are for looking only: read several positions and every capture date (older captures
-  often show the front without the trees). Never capture, edit or upload a Google image.
+- **Street View** screenshots may be saved and used as facade-elevation inputs, including upload to Google Flow
+  (Oren's permission, 2026-12-24; see `facade-elevation` §0 and §1c). Credit every capture "Google Street View,
+  [date]". Read several positions and every capture date (older captures often show the front without the trees).
+- **Google Earth** is for looking only: trace method with attribution, never capture or upload.
 - An AI restoration (`facade-elevation`, Google Flow) is an **illustration**:
   - captioned as such;
   - the original is kept beside it (for example `47-nastissin-house-original.jpeg`);

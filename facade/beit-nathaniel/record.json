@@ -1,0 +1,10 @@
+{
+  "building": {"id": 59, "name": "Beit Nathaniel", "address": "82 Allenby / 26 Rambam", "face": "Allenby (east) front"},
+  "photo": {"file": "sv-2015-03.jpg", "source": "street-view", "author": "Google", "date": "2015-03", "licence": "© Google, personal use, credit required", "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=0YE7GFR1UjvoAbm92qlTrA&heading=247&pitch=15&fov=70"},
+  "type": "shop-residential",
+  "straight": {"file": "straight.jpg", "method": "rectify.py", "input": "work/sv-clean.png (map overlay patched with sky)", "quad": [298,182,757,170,783,658,262,658], "size_m": "unknown; 9.3 x 10.0 used as proportion only", "ppm": 100, "flow_input": "work/beit-nathaniel-straight-4x3.jpg (margin 4.5 rectify, cropped 4:3; mini-map patched)"},
+  "restored": [{"file": "restored-1.jpg", "tool": "Google Labs Flow, Nano Banana 3 (label shown), image edit", "date": "2026-12-27", "prompt": 3, "evidence_refs": ["work/nathaniel-elevation-1931.jpg"], "view_drift_px": [0, 2], "changed_px_pct": 27}],
+  "changes": ["signs, AC units, wires, roof antennas, bus, scooter, people, tree, poles, advertising column removed", "shopfronts redrawn with stone piers and timber frames (invented)", "louvred shutters on every upper window (invented)", "render cleaned and warmed (colour invented)", "pavement, kerb, crossing, neighbour's ground floor redrawn (invented)", "kept: storeys, central bay, canopy, chevron balconies, corner, framing"],
+  "conflicts_with_sources": ["Shopfronts: the 1931 elevation shows broad plain openings between piers; the AI's joinery and stone facing are not documented.", "Shutters and colours have no source."],
+  "label": "illustration"
+}
