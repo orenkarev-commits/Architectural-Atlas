@@ -1,6 +1,6 @@
 import type { Building } from '../types';
 
-const IMG = require('../../assets/images/placeholder-building.png');
+const IMG = require('../../assets/images/buildings/65-strauss-health-center-restored.jpg');
 
 const record: Building = {
   id: 65,

@@ -22,6 +22,8 @@ const photos: Partial<Record<number, ImageSourcePropType>> = {
   // verified to depict the right building. Licences (mostly CC BY-SA) to confirm
   // per file before any public release; see Open Items. Attribution in the vault
   // "App/Photo Credits" note.
+  // Google Street View capture (reference, not a period record — see photoNotes).
+  78: require('../assets/images/buildings/78-Beit-Levi-Pines-2.jpg'),
   // Real photographs taken by the researcher (highest confidence).
   1: require('../assets/images/buildings/1-Brown-Rabinsky-House.jpeg'),
   5: require('../assets/images/buildings/5-water-tower.jpg'),
@@ -117,5 +119,6 @@ export function isPlaceholder(id: number): boolean {
  */
 export const photoNotes: Partial<Record<number, string>> = {
   47: 'AI restoration · an illustration, not a record',
+  78: 'Google Street View (Feb 2019) · reference, not a period record',
   74: 'Measured conservation-survey elevation (2009) · a drawing, not a photograph',
 };

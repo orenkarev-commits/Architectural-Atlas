@@ -58,7 +58,49 @@ export interface Picture {
 const STREETVIEW_RIGHTS = '© Google — reference use, personal project (see App/Photo Credits)';
 
 export const picturesFor: Partial<Record<number, Picture[]>> = {
-  72: [
+  // 75 — Degania 19 / Pines 9, Neve Tzedek (Machaneh Yosef). No period photographs were found
+  // (NLI, municipal conservation file and press searched, none located — the plot has no famous
+  // name). Depth here is the 1934 archival drawing and a 2019 street capture made before the
+  // reconstruction, when the low original house still stood.
+  75: [
+    {
+      src: require('../assets/images/pictures/degania-19-plan-1934.jpg'),
+      kind: 'drawing',
+      caption:
+        'The 1934 sanitary plan — a site plan of the corner plot and sections of the new water-closets, replacing the house\u2019s existing wooden service rooms. The oldest surviving drawing of the building; it names no architect.',
+      date: '20 June 1934',
+      source: 'Tel Aviv Handasa engineering archive (file 01390190)',
+      rights: 'Tel Aviv-Yafo municipal archive — reference use, personal project (see App/Photo Credits)',
+      checked: '2027-01-01',
+    },
+    {
+      src: require('../assets/images/pictures/degania-19-streetview-2019.jpg'),
+      kind: 'streetview',
+      caption:
+        'The Degania Street side in February 2019, before the reconstruction: a low, single-storey house with plastered walls, a pitched Marseille-tile roof and timber multi-pane sash windows. Modern reference, not a period record; the wall is seen at an angle, not straightened.',
+      date: 'February 2019',
+      source: 'Google Street View, February 2019',
+      rights: STREETVIEW_RIGHTS,
+      checked: '2027-01-01',
+    },
+  ],
+  79: [
+    {
+      src: require('../assets/images/pictures/Pines-10-streetview-2019.jpg'),
+      kind: 'streetview',
+      caption:
+        'The Degania 22 / Pines 10 corner in February 2019 — a two-storey Eclectic house on the chamfered corner, its twin red-tiled gables and round-arched first-floor window above the "she-ra" shopfront at no. 10, balconies to both streets and a later rooftop addition behind. Reference for the building as it stands, not a period record.',
+      date: 'February 2019',
+      source: 'Google Street View, Feb 2019 (capture cropped, no AI)',
+      rights: STREETVIEW_RIGHTS,
+      checked: '2027-01-01',
+    },
+    // BACKFILL (period depth): a 1930s–40s photograph of the Degania–Pines corner; a Survey
+    // of Palestine sheet / 1918–1945 air view cropped to Gush 6926; any municipal
+    // conservation-file photo; family/owner photos. The original Handasa permit (pre-1989,
+    // not digitised) would also date and name the house — see data/plans.ts.
+  ],
+  78: [
     {
       src: require('../assets/images/pictures/pines-2-streetview-2019.jpg'),
       kind: 'streetview',

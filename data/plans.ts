@@ -37,6 +37,69 @@ const EXHIBITION = 'Tel Aviv "Modern Architecture" exhibition (photographed prin
 const CONSERVATION = 'Tel Aviv municipal conservation documentation (2009), via the Handasa building file';
 
 export const plansFor: Partial<Record<number, Plan[]>> = {
+  // 79 Degania 22 / Pines 10, Neve Tzedek. Handasa file 01390220 (Gush 6926/88, plot 2277).
+  // No original permit survives in the digitised file — nothing predates 1989. The sheets
+  // shown are the 1992 refurbishment's measured survey of the existing Eclectic house; they
+  // are NOT the original permit and name no original architect (the sanitary/plumbing sheet
+  // is kept, as it doubles as the floor-plan record).
+  79: [
+    {
+      src: require('../assets/images/plans/Pines-10-01-elevation-1992.jpg'),
+      kind: 'elevation',
+      year: 1992,
+      date: '1992 (permit 3-920630, approved 18 Aug 1992)',
+      caption:
+        "The two street elevations, measured for the 1992 refurbishment permit: the north front to Degania Street (top) and the east front to Pines Street (below), each a symmetrical two-storey Eclectic face under a hipped tile roof with a central gable — round-arched and rectangular windows with timber shutters (תריסי עץ), smooth render (טיח חלק), a projecting cornice (קורה בולטת) and balconies with decorative iron railings. The earliest drawing in the file and a faithful survey of the existing house, but not the original permit, which was never digitised; it names no original architect.",
+      source: HANDASA + ' (file 01390220, Gush 6926/88; 1992 refurbishment survey)',
+    },
+    {
+      src: require('../assets/images/plans/Pines-10-02-plan-1992.jpg'),
+      kind: 'plan',
+      year: 1992,
+      date: '1992 (permit 3-920630)',
+      caption:
+        'The ground-floor and first-floor plans from the same 1992 survey (drawn as sanitary/plumbing sheets, 1:100) — they record the footprint of the existing house, including the chamfered corner turned to the Degania–Pines junction and the internal stair. A measured record of the standing building, not an original design sheet.',
+      source: HANDASA + ' (file 01390220, Gush 6926/88; 1992 refurbishment survey)',
+    },
+  ],
+  // 75 Degania 19 / Pines 9, Neve Tzedek (Machaneh Yosef). Handasa file 01390190 (Gush 7420/35;
+  // Mandate Gush 22 / Helka 149). No original building permit survives in the digitised file —
+  // the earliest sheet is a 1934 sanitary plan. Shown here as the oldest archival drawing of the
+  // house; it is NOT the original permit and names no architect.
+  75: [
+    {
+      src: require('../assets/images/plans/degania-19-01-site-plan-wc-1934.jpg'),
+      kind: 'site',
+      year: 1934,
+      date: '20 June 1934',
+      caption:
+        'The earliest surviving sheet in the file: a sanitary plan "to add service rooms in place of the existing wooden ones" for the house of Esther Hakis and a family named Hayat at Degania 19, Machaneh Yosef (plot 81). A 1:250 site plan of the corner plot and 1:50 sections of the new water-closets, stamped by the Mandate Department of Health, Tel Aviv branch, 20 June 1934 (No. 1356). It proves the house already stood by 1934 but names no architect — the "author of the plan" signature is a sanitary draughtsman, not the original designer.',
+      source: HANDASA + ' (file 01390190, Gush 7420/35)',
+    },
+  ],
+  // 72 Beit Levi, 2 Pines / 10 Metula. Handasa file 01410020 (Gush 6926/68). The original
+  // sheets are undated in the archive (scanned as 1/1/1900); the addition is municipally
+  // stamped 4 Feb 1930. No architect appears on any sheet — owner-signed (Nahum & Yosef Levi).
+  78: [
+    {
+      src: require('../assets/images/plans/pines-2-01-plan-original-permit357.jpg'),
+      kind: 'elevation',
+      year: 1929,
+      date: 'undated in archive (permit 357; before the 1930 addition)',
+      caption:
+        "The original permit sheet, no. 357 — a front elevation (חזית), a section over the footings, a small floor plan and a 1:2500 site plan of 'all Tel Aviv'. Titled a plan for a \"temporary shed of 25-centimetre blocks\" for Messrs. Nahum Levi and Yosef Levi, Pines Street, Shchunat Aharon (parcel 69א), and signed by the owners themselves — no architect or engineer named. The archive scan carries no date; it precedes the dated 1930 addition. (`year` is a placeholder for sort order, not a documented build year — see the caption and the building's timeline.)",
+      source: HANDASA + ' (file 01410020, Gush 6926/68; permit 357)',
+    },
+    {
+      src: require('../assets/images/plans/pines-2-02-plan-addition-1930.jpg'),
+      kind: 'plan',
+      year: 1930,
+      date: '4 February 1930',
+      caption:
+        'The 1930 addition plan — a new room, sanitary rooms (חדרי השמוש) and a terrace for Nahum and Yosef Levi, Pines / Shchunat Aharon 69. Municipal licence stamp "granted on 4 Feb 1930," approved by the chairman of the Building Committee. Still owner-signed; no designer named. The firmest date in the file.',
+      source: HANDASA + ' (file 01410020, Gush 6926/68)',
+    },
+  ],
   // 74 Beit Yosef Eliyahu Shlush, 9 Rothschild / 5 Herzl. Two Handasa files: 00080091 (Gush 7245/11)
   // holds the historic drawings 1915–1933; 00020050 (7245/13) is the modern conservation/permit file.
   // Shown: the original dated sheets, then the 2009 measured conservation survey. (Section and side
@@ -315,6 +378,15 @@ export const plansFor: Partial<Record<number, Plan[]>> = {
       caption:
         "The Ahad Ha'am front in October 2011, before conservation, perspective corrected: a recessed entrance up a flight of steps between brick piers, panels of patterned brickwork over the ground-floor windows, louvred shutters, and a brick garden wall with an iron gate. Palms, trees and a sign hide much of it. Scale unknown.",
       source: 'Google Street View, October 2011, \u00a9 Google; straightened with rectify.py, no AI',
+    },
+    {
+      src: require('../assets/images/plans/Ahad-Haam-80-04-facade-restored-2026.jpg'),
+      kind: 'elevation',
+      year: 0,
+      date: 'December 2026',
+      caption:
+        "AI restoration (illustration only): the Ahad Ha\u2019am front with trees, signs and vegetation removed, showing the full two-storey silicate-brick composition — patterned brick piers flanking the recessed entrance, white timber louvred shutters and a low brick garden wall with iron gate. Based on the October 2011 Street View capture; details invented by the model are listed in Photo Credits.",
+      source: 'Google Flow (Nano Banana 2.1), December 2026; source: Google Street View Oct 2011. AI restoration \u2014 illustration, not evidence.',
     },
   ],
   57: [

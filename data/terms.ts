@@ -239,6 +239,27 @@ const curated: Term[] = [
       'A covered outdoor room set back into the body of the house behind its own columns, rather than added as a projecting porch — shade at the door and a shallow stage between street and interior.',
     seenAt: ['Beit Margalit'],
   },
+  {
+    term: 'Marseille roof tiles',
+    category: 'construction',
+    definition:
+      'Interlocking pressed-clay roof tiles, first imported from Marseille, that cover the pitched roofs of the early Jaffa-edge neighbourhoods — Neve Tzedek, Machaneh Yosef, Kerem HaTeimanim — before the flat reinforced-concrete roof of the White City became the norm. (Source: Neve Tzedek neighbourhood histories.)',
+    seenAt: ['Degania 19 / Pines 9'],
+  },
+  {
+    term: 'Machaneh Yosef (מחנה יוסף)',
+    category: 'history',
+    definition:
+      'A neighbourhood founded in 1904 by Yemenite immigrants beside Neve Tzedek; it later merged with Machaneh Yehuda (1896) into the Shabazi neighbourhood that runs up against Neve Tzedek. The 1934 building file for Degania 19 names its neighbourhood as Machaneh Yosef. (Source: HaMichlol / Yemenite-neighbourhood histories; Handasa file 01390190.)',
+    seenAt: ['Degania 19 / Pines 9'],
+  },
+  {
+    term: 'Sanitary plan (תכנית סניטרית)',
+    category: 'history',
+    definition:
+      "A drawing filed with the Mandate Department of Health to arrange a building's water-closets and sewer connection — often the only early sheet that survives for a modest house. It dates the house (a building must already stand to be plumbed) but names a sanitary draughtsman, not the original architect. (Source: Tel Aviv Handasa engineering archive.)",
+    seenAt: ['Degania 19 / Pines 9'],
+  },
 ];
 
 /** Grouped for display, in a stable category order. */

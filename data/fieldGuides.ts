@@ -12,6 +12,19 @@ export type FieldGuidePin = { x: number; y: number; term: string; note: string }
 export type FieldGuide = { on: 'photo' | 'elevation' | 'plan'; ratio: number; caption: string; pins: FieldGuidePin[] };
 
 export const fieldGuides: Partial<Record<number, FieldGuide[]>> = {
+  75: [
+    {
+      on: 'photo',
+      ratio: 1211 / 908,
+      caption: 'Reading the Degania Street side from the 2019 street photograph (visible fabric only; before the reconstruction)',
+      pins: [
+        { x: 40, y: 33, term: 'Pitched tile roof', note: 'A low pitched roof in red Marseille tiles over the single storey — early-neighbourhood vernacular, not a White City flat roof.' },
+        { x: 62, y: 55, term: 'Plastered masonry wall', note: 'The plastered side wall on Degania Street. The 1934 file replaced the house\u2019s existing wooden service rooms with built water-closets.' },
+        { x: 53, y: 60, term: 'Louvred vent', note: 'A louvred vent let into the wall (2019). Read as a later opening; the older timber multi-pane sash windows survive on the Pines frontage.' },
+        { x: 14, y: 46, term: 'The quarter beyond', note: 'Low houses running down Degania Street — the fabric of Machaneh Yosef / Shabazi, beside Neve Tzedek.' },
+      ],
+    },
+  ],
   47: [
     {
       on: 'elevation',
