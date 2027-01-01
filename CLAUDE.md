@@ -88,3 +88,15 @@ and a decision disagree, the decision holds (library README, "Precedence").
 - Every model output is a reading, labelled INFERRED / DRAFT / ENHANCED, and checked on the original before it is recorded.
 - **shakedown** runs (`bash .claude/skills/shakedown/scripts/qa.sh . [url]`) before every report, commit, OTA update or build. No HIGH ships.
 - Hebrew OCR: Florence-2 and Apple Vision cannot read it; Tesseract `heb` waits on Homebrew. Read Hebrew directly until then.
+
+Type: expo
+
+## Working rules (kickoff, 2027-01-01)
+- The path is in the `kickoff` skill: brief, direction, prototype, build, prove, ship, hand over.
+- Run shakedown (`bash .claude/skills/shakedown/scripts/qa.sh .`) before every report, commit, update or build. No HIGH ships.
+- At ship and at handover, run the full shakedown without being asked: `node ~/Claude/skills-library/skills/kickoff/scripts/kickoff.mjs shakedown . --stage ship` (or `handover --url <live link>`), and say the result.
+- Every bug fix adds a regression test in the same commit.
+- Never invent facts or data. Unknown stays unknown; samples are labelled as samples.
+- No Claude API key in the app. Ask before downloading, committing, pushing, publishing or building.
+- Say plainly what wasn't verified on a real phone.
+

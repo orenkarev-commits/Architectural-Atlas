@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./node_modules/**)",
+      "Read(./.qa/**)",
+      "Read(./dist/**)",
+      "Read(./.expo/**)",
+      "Read(./ios/Pods/**)",
+      "Read(./package-lock.json)"
+    ]
+  }
+}

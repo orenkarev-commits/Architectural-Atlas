@@ -66,10 +66,28 @@ settle yourself. Then report what was found, what is still open, and what you sh
 - Owners/clients/occupants, original and later uses, alterations/additions, conservation status (plan 2650ב, rooftop
   additions, TAMA 38), any redevelopment and whether the original fabric survives. A dated `timeline[]`.
 
-### Stage 4 — plans, elevations and the façade
-- Pull **ALL** Handasa sheets for the file, including undated 1/1/1900. **Verify what is drawn** — a "plan" may be
-  sections or an elevation. Collect every floor plan, elevation, section, site/roof plan, detail. Date non-original
-  sheets; where the original wasn't digitised show the oldest and say so. Record provenance + rights (vault `Plans/`).
+### Stage 4 — plans, elevations, period imagery and the façade
+- **Drawings.** Pull **ALL** Handasa sheets for the file, including undated 1/1/1900. **Verify what is drawn** — a
+  "plan" may be sections or an elevation. Collect every floor plan, elevation, section, site/roof plan, detail. Date
+  non-original sheets; where the original wasn't digitised show the oldest and say so. Record provenance + rights
+  (vault `Plans/`). These go in `data/plans.ts` (`plansFor[id]`).
+- **Pictures — give the page depth (London-Atlas standard).** Gather *period and archival imagery* beyond the plans
+  and add it to `data/pictures.ts` (`picturesFor[id]`, rendered as the building's gallery — see the #4 infra session
+  if the file/component does not yet exist). For THIS building hunt, with sources + dates + rights + a `checked` note
+  that it is this building:
+  - **Historic photographs** — municipal/press/archive photos of the building when built or in earlier decades
+    (NLI, municipal conservation file, Zoltan Kluger / national photo collections, newspaper photos, family/owner
+    photos). These are the strongest depth.
+  - **Etchings, engravings, drawings** — period illustrations, postcards, watercolours or engravings of the building
+    or its immediate street where they exist (rare for 1920s–30s TLV, but check early plots, landmarks and the
+    pre-1909 village fabric; Neve Tzedek / Kerem / Jaffa-edge buildings are likelier to have them).
+  - **Historic maps & aerials** — Survey of Palestine sheets, the 1918/1930s/1945 air views, municipal GIS and the
+    Geddes plan crop around the plot.
+  - **Modern reference** — Google Street View (several positions + capture dates) and Google 3D front/rear/roof,
+    credited and never used as evidence of the original state; Google Earth is look-only.
+  - Each picture: `{ src, kind: 'photo'|'etching'|'engraving'|'drawing'|'map'|'aerial'|'postcard'|'streetview'|'model3d',
+    caption, date, source, rights, checked }`. Assets under `assets/images/pictures/`. **Mirror to the vault**
+    (`App/Photo Credits` + the building note). A picture of the house next door is worse than no picture (rule 5).
 - Run **facade-elevation**: straighten the best frontal photo at true scale from the plan width; keep the original.
 
 ### Stage 5 — the façade (NO 3D model for TLV yet)
@@ -89,7 +107,9 @@ settle yourself. Then report what was found, what is still open, and what you sh
 ### Stage 7 — the app data (+ vault mirror, same pass)
 - `data/buildings/<id>.ts` (next free id; then `npm run data-index`): name, architect (+status), year (+status), style, address, `resolved` geo,
   `whyItMatters`, `materials`, `timeline[]`, thread, image. `data/plans.ts` (every sheet, dated, captioned, provenance;
-  assets under `assets/images/plans/`). `data/architects/<name-slug>.ts` (bio + portrait if confirmed). `data/stories/<id>.ts`,
+  assets under `assets/images/plans/`). `data/pictures.ts` (`picturesFor[id]` — every period photo, etching, engraving,
+  map, aerial, Street View / 3D reference, each captioned, dated, sourced, rights-marked; assets under
+  `assets/images/pictures/`). `data/architects/<name-slug>.ts` (bio + portrait if confirmed). `data/stories/<id>.ts`,
   `data/terms.ts` (seenAt only buildings we hold), `data/journeys.ts` (if a new architect).
 - **Mirror all of it to the vault**: `Buildings/<id> …`, `Architects/…`, `Plans — Index`, the Part M log, `App/Photo
   Credits`.

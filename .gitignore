@@ -14,3 +14,8 @@ undefined
 
 # built by facade-elevation/scripts/collect.py; the originals are in facade/<building>/
 facade/_all/
+.env.*
+*.p8
+*.p12
+*.mobileprovision
+.taste-skill/

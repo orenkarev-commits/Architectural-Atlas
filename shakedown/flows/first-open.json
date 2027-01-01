@@ -1,0 +1,7 @@
+{
+  "name": "first open",
+  "steps": [
+    { "open": "/" },
+    { "check": "document.body.innerText.trim().length > 0", "as": "the first screen shows something" }
+  ]
+}
