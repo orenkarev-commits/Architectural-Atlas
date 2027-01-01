@@ -76,6 +76,10 @@ and a decision disagree, the decision holds (library README, "Precedence").
 - Skills are short maps; open only the `references/*.md` file the current stage names (handasa-research included).
 
 ## Housekeeping
+- **façade-elevation is mandatory for every new building** (Oren, 2027-01-01). No building ships without a
+  straightened façade at true scale (from the plan width, or — when no drawing gives scale — the best frontal Street
+  View / photo), the original kept beside it. It is never skipped; if the only input is a phone/Street View capture,
+  run it on that. (This is separate from 3D, which TLV does not author yet.)
 - Every `data/**/*.ts` change is mirrored to the Obsidian vault in the same pass.
 - Run `node_modules/.bin/tsc --noEmit -p .` before reporting.
 - Ask before committing, pushing, downloading archive material, or spending credits.

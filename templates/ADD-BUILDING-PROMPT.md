@@ -91,6 +91,9 @@ settle yourself. Then report what was found, what is still open, and what you sh
 - Run **facade-elevation**: straighten the best frontal photo at true scale from the plan width; keep the original.
 
 ### Stage 5 — the façade (NO 3D model for TLV yet)
+- **façade-elevation is mandatory — never skip it** (standing rule, Oren 2027-01-01). Every new building ships with a
+  straightened façade at true scale and the original kept beside it. If no drawing gives scale, run it on the best
+  frontal Street View / photo. This is required even though TLV does not author 3D models yet.
 - The Atlas does **not** build authored 3D models for Tel Aviv buildings yet — **skip `3d-arch-model`.** Collect the
   drawings (Stage 4) so a model can be built later; do not author `model.json` for a TLV building.
 - Run **facade-elevation** on the best frontal photo: straighten it at true scale from the plan width into
