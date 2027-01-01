@@ -16,7 +16,7 @@ Status: `queued` · `claimed <date>` (a session is running it) · `done <id>` ·
 ## Neve Tzedek (pre-1909 fabric; richest for period imagery)
 | Rank | Candidate (address / name) | Why (to verify) | Status |
 |---|---|---|---|
-| 1 | Rokach House, Shimon Rokach St 36 | Founder's house (1887), museum — abundant period photos/postcards | queued |
+| 1 | Rokach House, Shimon Rokach St 36 | Founder's house (1887), museum — abundant period photos/postcards | claimed 2027-01-01 |
 | 2 | Nachum Gutman Museum / Writers' House, Shimon Rokach St 21 | Early Neve Tzedek house, well documented | queued |
 | 3 | Suzanne Dellal courtyard schools (Alliance / Talmud Torah), Yechieli St | 1890s–1900s school buildings, landmark courtyard | queued |
 | 4 | Chelouche family house, Neve Tzedek | One of the first Ahuzat Bayit-era houses; Chelouche dynasty | queued |
