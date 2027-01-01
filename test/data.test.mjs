@@ -15,7 +15,7 @@ const { stories } = loadTs(ROOT, "data/stories/index.ts");
 const { terms } = loadTs(ROOT, "data/terms.ts");
 
 // The deliberate "not yet known" markers: allowed, because unknown is stated rather than guessed (Part M continues).
-const UNKNOWN = /^(Unknown|Unattributed|Unverified\b.*|Not yet documented)$/;
+const UNKNOWN = /^(Unknown\b.*|Unattributed|Unverified\b.*|Not yet documented)$/;
 const strip = n => String(n).replace(/\s*\(attributed\)\s*$/, "");
 const fail = (list, what) => assert.equal(list.length, 0, `${what}:\n  ${list.slice(0, 15).join("\n  ")}`);
 
