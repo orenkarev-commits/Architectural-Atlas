@@ -218,6 +218,27 @@ const curated: Term[] = [
       "Not a style but a class we use for the city's working structures — water tower, power station, reservoir — where the engineering purpose, not an architectural manner, is the point.",
     seenAt: ['Haganah Water Tower', 'The First Power Station', 'Templer Storage Reservoir'],
   },
+  {
+    term: 'Crenellated parapet (merlons)',
+    category: 'element',
+    definition:
+      'A roof-line wall notched into a run of raised blocks (merlons) and gaps, borrowed from castle battlements as a decorative crown — one of the Eclectic style\u2019s favourite flourishes for hiding a pitched roof behind a castle-like skyline.',
+    seenAt: ['Beit Margalit'],
+  },
+  {
+    term: 'Balustrade',
+    category: 'element',
+    definition:
+      'A railing carried on a row of short moulded posts (balusters), used along a parapet, balcony or stair. On an Eclectic front it signals a classical pedigree without a full classical order.',
+    seenAt: ['Beit Margalit'],
+  },
+  {
+    term: 'Loggia (recessed entrance porch)',
+    category: 'element',
+    definition:
+      'A covered outdoor room set back into the body of the house behind its own columns, rather than added as a projecting porch — shade at the door and a shallow stage between street and interior.',
+    seenAt: ['Beit Margalit'],
+  },
 ];
 
 /** Grouped for display, in a stable category order. */
