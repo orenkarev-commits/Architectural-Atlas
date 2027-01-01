@@ -16,7 +16,7 @@ Status: `queued` · `claimed <date>` (a session is running it) · `done <id>` ·
 ## Neve Tzedek (pre-1909 fabric; richest for period imagery)
 | Rank | Candidate (address / name) | Why (to verify) | Status |
 |---|---|---|---|
-| 1 | Rokach House, Shimon Rokach St 36 | Founder's house (1887), museum — abundant period photos/postcards | claimed 2027-01-01 |
+| 1 | Rokach House, Shimon Rokach St 36 | Founder's house (1887), museum — abundant period photos/postcards | done 76 |
 | 2 | Nachum Gutman Museum / Writers' House, Shimon Rokach St 21 | Early Neve Tzedek house, well documented | queued |
 | 3 | Suzanne Dellal courtyard schools (Alliance / Talmud Torah), Yechieli St | 1890s–1900s school buildings, landmark courtyard | queued |
 | 4 | Chelouche family house, Neve Tzedek | One of the first Ahuzat Bayit-era houses; Chelouche dynasty | queued |
@@ -39,8 +39,10 @@ Status: `queued` · `claimed <date>` (a session is running it) · `done <id>` ·
 ## Rothschild / Herzl spine (extend existing coverage)
 | Rank | Candidate | Why (to verify) | Status |
 |---|---|---|---|
-| 1 | Rothschild Blvd numbers between held entries | Fill the boulevard run (eclectic → modernist) | queued |
-| 2 | Nahalat Binyamin pedestrian street frontages | Eclectic commercial fabric | queued |
+| 1 | Independence Hall / Beit Dizengoff, Rothschild Blvd 16 | Landmark of the lower boulevard (the city's founding house); very rich photographic/press record | queued |
+| 2 | Haganah House, Rothschild Blvd 23 | Listed landmark / museum on the early boulevard; strong archival imagery | queued |
+| 3 | Rothschild Blvd 12→~45 run (to the Sheinkin junction) | Fill the early-boulevard stretch above held no. 12 up to where Rothschild meets Sheinkin — eclectic → early-modernist fronts; dedupe each number in-session (held: 9, 55, 63, 79, 81) | queued |
+| 4 | Nahalat Binyamin pedestrian street frontages | Eclectic commercial fabric | queued |
 
 ## Kerem HaTeimanim / Jaffa edge (older, photogenic)
 | Rank | Candidate | Why (to verify) | Status |
